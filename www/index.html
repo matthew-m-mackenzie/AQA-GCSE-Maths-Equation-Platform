@@ -34,6 +34,60 @@
             touch-action: none;
         }
 
+        /* --- LOCK / UNLOCK PILL SWITCH --- */
+        .lock-switch-track {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 72px;
+            height: 36px;
+            padding: 3px;
+            border-radius: 9999px;
+            border: 2px solid #ffffff;
+            background-color: #dc2626;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.25s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .lock-switch-track[aria-pressed="true"] {
+            background-color: #4ea800;
+        }
+        .lock-switch-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: #ffffff;
+            opacity: 0.96;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .lock-switch-icon.closed-icon {
+            right: 9px;
+        }
+        .lock-switch-icon.open-icon {
+            left: 9px;
+        }
+        .lock-switch-track[aria-pressed="false"] .open-icon,
+        .lock-switch-track[aria-pressed="true"] .closed-icon {
+            opacity: 0;
+        }
+        .lock-switch-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            transform: translateX(0);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2;
+        }
+        .lock-switch-track[aria-pressed="true"] .lock-switch-thumb {
+            transform: translateX(36px);
+        }
+
         /* --- LAYOUT SYSTEM --- */
         #main-container {
             width: 100%;
@@ -179,9 +233,25 @@
         <div id="calculator-card" class="app-card p-4 sm:p-6 z-10">
 
             <!-- Header -->
-            <div class="flex items-center justify-between gap-2 mb-1">
-                <span id="access-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Free Starter (First 3 Formulas)</span>
-                <button id="btn-open-unlock" type="button" class="text-xs font-medium text-blue-600 hover:text-blue-800 underline">Full Access</button>
+            <div class="flex items-center justify-end mb-2">
+                <button
+                    id="btn-lock-toggle"
+                    type="button"
+                    class="lock-switch-track"
+                    aria-pressed="false"
+                    aria-label="Full version locked — tap to unlock"
+                    title="Full version locked — tap to unlock"
+                >
+                    <!-- Open Lock (shown on left when green / unlocked) -->
+                    <svg class="lock-switch-icon open-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17 9h-7V6.5a2.5 2.5 0 0 1 4.86-.85.9.9 0 0 0 1.69-.58A4.3 4.3 0 0 0 8.2 6.5V9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-4 6.73V17a1 1 0 0 1-2 0v-1.27a1.5 1.5 0 1 1 2 0z"/>
+                    </svg>
+                    <!-- Closed Lock (shown on right when red / locked) -->
+                    <svg class="lock-switch-icon closed-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17 9h-1V6.5a4 4 0 0 0-8 0V9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2.5a2 2 0 0 1 4 0V9h-4V6.5zm3 9.23V17a1 1 0 0 1-2 0v-1.27a1.5 1.5 0 1 1 2 0z"/>
+                    </svg>
+                    <span class="lock-switch-thumb"></span>
+                </button>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold text-center text-gray-800">Equation Calculator for AQA GCSE Maths</h1>
             <p class="text-sm sm:text-base text-center text-gray-600 mt-1 mb-3">Select a tier to calculate or practice.</p>
@@ -292,20 +362,20 @@
         <!-- UNLOCK MODAL -->
         <div id="unlock-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
             <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
-                <h3 id="unlock-modal-title" class="text-lg font-bold mb-2 text-gray-800">Unlock All GCSE Maths Equations</h3>
+                <h3 id="unlock-modal-title" class="text-lg font-bold mb-2 text-gray-800">Unlock Full Version</h3>
                 <p id="unlock-modal-desc" class="text-sm text-gray-600 mb-4">
-                    The free starter version includes the first 3 formulas. Unlock all Foundation and Higher tier formulas, practice generators, and worksheets.
+                    This locked version includes the first 3 formulas. Unlock the full version to access all Foundation and Higher tier formulas, practice generators, and worksheets.
                 </p>
 
                 <div class="space-y-2.5">
                     <button id="btn-unlock-purchase" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg text-sm transition-colors">
-                        Unlock Full Access (Test Unlock)
+                        Unlock Full Version (Test Unlock)
                     </button>
                     <button id="btn-unlock-restore" type="button" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg text-sm transition-colors">
                         Restore Purchases
                     </button>
                     <button id="btn-unlock-reset" type="button" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-medium py-2 px-4 rounded-lg text-xs transition-colors">
-                        Reset to Free Starter (Testing)
+                        Reset to Locked Version (Testing)
                     </button>
                 </div>
 
@@ -678,7 +748,7 @@
             const equationSelect = document.getElementById('equation-select');
             const resultDisplay = document.getElementById('result-display');
             const keypad = document.getElementById('custom-keypad');
-            const accessBadge = document.getElementById('access-badge');
+            const btnLockToggle = document.getElementById('btn-lock-toggle');
             const unlockModal = document.getElementById('unlock-modal');
             const unlockStatusMsg = document.getElementById('unlock-status-msg');
 
@@ -701,21 +771,23 @@
                 } catch (err) {
                     console.warn('Unable to persist unlock state:', err);
                 }
-                updateAccessBadge();
+                updateLockSwitchUI();
             }
 
             function isEquationIndexUnlocked(index) {
                 return isProUnlocked || Number(index) < FREE_EQUATION_COUNT;
             }
 
-            function updateAccessBadge() {
-                if (!accessBadge) return;
+            function updateLockSwitchUI() {
+                if (!btnLockToggle) return;
                 if (isProUnlocked) {
-                    accessBadge.textContent = 'Full Access Unlocked';
-                    accessBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    btnLockToggle.setAttribute('aria-pressed', 'true');
+                    btnLockToggle.setAttribute('aria-label', 'Full version unlocked — tap to manage');
+                    btnLockToggle.setAttribute('title', 'Full version unlocked — tap to manage');
                 } else {
-                    accessBadge.textContent = `Free Starter (First ${FREE_EQUATION_COUNT} Formulas)`;
-                    accessBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                    btnLockToggle.setAttribute('aria-pressed', 'false');
+                    btnLockToggle.setAttribute('aria-label', 'Full version locked — tap to unlock');
+                    btnLockToggle.setAttribute('title', 'Full version locked — tap to unlock');
                 }
             }
 
@@ -726,10 +798,13 @@
 
                 if (lockedEqName) {
                     titleEl.textContent = `Unlock "${lockedEqName}"`;
-                    descEl.textContent = `${lockedEqName} is part of Full Access. Only the first ${FREE_EQUATION_COUNT} equations are included in the free starter version.`;
+                    descEl.textContent = `${lockedEqName} is part of the full version. This locked version includes the first ${FREE_EQUATION_COUNT} formulas.`;
+                } else if (isProUnlocked) {
+                    titleEl.textContent = 'Full Version Unlocked';
+                    descEl.textContent = 'All GCSE Maths formulas, practice modes, and worksheets are unlocked.';
                 } else {
-                    titleEl.textContent = 'Unlock All GCSE Maths Equations';
-                    descEl.textContent = `The free starter version includes the first ${FREE_EQUATION_COUNT} formulas. Unlock all Foundation and Higher tier formulas, practice generators, and worksheets.`;
+                    titleEl.textContent = 'Unlock Full Version';
+                    descEl.textContent = `This locked version includes the first ${FREE_EQUATION_COUNT} formulas. Unlock the full version for all Foundation and Higher tier formulas, practice generators, and worksheets.`;
                 }
                 unlockModal.classList.remove('hidden');
             }
@@ -779,23 +854,23 @@
 
             // --- INITIALIZATION ---
             function init() {
-                updateAccessBadge();
+                updateLockSwitchUI();
                 populateEquationSelect();
                 onEquationChange();
                 updateUIForMode();
 
-                document.getElementById('btn-open-unlock').addEventListener('click', () => openUnlockModal());
+                btnLockToggle.addEventListener('click', () => openUnlockModal());
                 document.getElementById('btn-close-unlock').addEventListener('click', closeUnlockModal);
                 document.getElementById('btn-unlock-purchase').addEventListener('click', () => {
                     saveUnlockState(true);
-                    unlockStatusMsg.textContent = 'Full access unlocked and saved locally.';
+                    unlockStatusMsg.textContent = 'Full version unlocked and saved locally.';
                     populateEquationSelect();
                     setTimeout(closeUnlockModal, 600);
                 });
                 document.getElementById('btn-unlock-restore').addEventListener('click', () => {
                     if (loadUnlockState()) {
                         saveUnlockState(true);
-                        unlockStatusMsg.textContent = 'Restored local Full Access entitlement.';
+                        unlockStatusMsg.textContent = 'Restored local full version entitlement.';
                         populateEquationSelect();
                     } else {
                         unlockStatusMsg.textContent = 'No prior unlock found on this device.';
@@ -806,7 +881,7 @@
                     populateEquationSelect();
                     equationSelect.value = '0';
                     onEquationChange();
-                    unlockStatusMsg.textContent = 'Reset to Free Starter tier.';
+                    unlockStatusMsg.textContent = 'Reset to locked version.';
                 });
 
                 document.getElementById('tier-foundation').addEventListener('click', () => setTier('foundation'));
