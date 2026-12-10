@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AQA GCSE Maths Equation Platform</title>
+    <title>Equation Calculator for AQA GCSE Mathematics</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,12 @@
         body {
             font-family: 'Inter', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden; 
+            overflow-x: hidden;
             background-color: #f3f4f6;
         }
         .font-handwriting {
             font-family: 'Kalam', cursive;
         }
-        /* Hide spinner controls */
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
             -webkit-appearance: none;
@@ -36,7 +35,6 @@
         }
 
         /* --- LAYOUT SYSTEM --- */
-        
         #main-container {
             width: 100%;
             min-height: 100vh;
@@ -46,7 +44,7 @@
             align-items: center;
             position: relative;
         }
-        
+
         .app-card {
             background: white;
             border-radius: 1rem;
@@ -57,13 +55,12 @@
         }
 
         /* --- MOBILE VIEW STATES (Swap Logic) --- */
-        
         body[data-view="calculator"] #calculator-card { display: block !important; }
         body[data-view="calculator"] #whiteboard-container { display: none !important; }
-        
+
         body[data-view="whiteboard"] #calculator-card { display: none !important; }
-        body[data-view="whiteboard"] #whiteboard-container { 
-            display: flex !important; 
+        body[data-view="whiteboard"] #whiteboard-container {
+            display: flex !important;
             flex-direction: column;
             height: 85vh;
             width: 100%;
@@ -80,7 +77,7 @@
                 max-width: 1200px;
                 margin: 0 auto;
             }
-            
+
             #calculator-card,
             body[data-view="whiteboard"] #calculator-card {
                 display: block !important;
@@ -88,7 +85,7 @@
                 max-width: 500px;
                 margin: 0;
             }
-            
+
             #whiteboard-container,
             body[data-view="calculator"] #whiteboard-container {
                 display: flex !important;
@@ -98,7 +95,7 @@
                 margin-top: 0;
                 box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             }
-            
+
             #mobile-wb-toggle { display: none !important; }
             #wb-mobile-close-btn { display: none !important; }
             #wb-clear-btn { display: block; }
@@ -113,7 +110,7 @@
             overflow: hidden;
             background: white;
             border-radius: 1rem;
-            position: relative; 
+            position: relative;
         }
 
         /* --- KEYPAD STYLES --- */
@@ -121,7 +118,7 @@
             background: #ffffff;
             border: 1px solid #e5e7eb;
             box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            z-index: 9999; 
+            z-index: 9999;
             display: none;
             padding: 10px;
             grid-template-columns: repeat(4, 1fr);
@@ -145,7 +142,7 @@
                 transform: none !important;
             }
         }
-        
+
         @media (min-width: 1024px) {
             #custom-keypad {
                 position: absolute;
@@ -177,12 +174,16 @@
 <body class="bg-gray-100 min-h-screen p-2 sm:p-4" data-view="calculator">
 
     <div id="main-container">
-        
+
         <!-- CALCULATOR CARD -->
         <div id="calculator-card" class="app-card p-4 sm:p-6 z-10">
 
             <!-- Header -->
-            <h1 class="text-2xl sm:text-3xl font-bold text-center text-gray-800">AQA GCSE Maths Equation Platform</h1>
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="access-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Free Starter (First 3 Formulas)</span>
+                <button id="btn-open-unlock" type="button" class="text-xs font-medium text-blue-600 hover:text-blue-800 underline">Full Access</button>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-center text-gray-800">Equation Calculator for AQA GCSE Maths</h1>
             <p class="text-sm sm:text-base text-center text-gray-600 mt-1 mb-3">Select a tier to calculate or practice.</p>
 
             <!-- Tier Selector -->
@@ -223,7 +224,7 @@
                 <button id="btn-export-question" class="text-xs sm:text-sm bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-md hover:bg-indigo-200 font-medium transition-colors">Export Question</button>
                 <button id="btn-generate-worksheet" class="text-xs sm:text-sm bg-teal-100 text-teal-700 px-3 py-1.5 rounded-md hover:bg-teal-200 font-medium transition-colors">Generate Worksheet</button>
             </div>
-            
+
             <!-- Practice Question Text -->
             <div id="practice-question" class="hidden mb-4 p-4 bg-blue-50 rounded-xl border border-blue-200 text-gray-800 text-lg leading-relaxed shadow-sm" style="font-family: 'Inter', sans-serif;"></div>
 
@@ -233,7 +234,7 @@
             <!-- Action Buttons -->
             <div id="action-buttons" class="flex flex-wrap gap-2 mb-3">
                 <button id="btn-calculate" class="flex-1 px-4 py-2 text-sm sm:text-base bg-blue-600 text-white font-medium rounded-lg shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all">Calculate</button>
-                
+
                 <div id="practice-nav-container" class="flex-1 hidden flex gap-2">
                     <button id="btn-practice-back" class="px-3 py-2 text-sm sm:text-base bg-gray-300 text-gray-700 font-bold rounded-lg shadow-sm hover:bg-gray-400 focus:outline-none transition-all disabled:opacity-50" title="Previous Problem" disabled>&larr;</button>
                     <button id="btn-practice-new" class="flex-1 px-4 py-2 text-sm sm:text-base bg-green-600 text-white font-medium rounded-lg shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all">New Problem</button>
@@ -248,7 +249,7 @@
                  <button id="btn-practice-check" class="flex-1 px-4 py-2 text-sm sm:text-base bg-yellow-500 text-white font-medium rounded-lg shadow-sm hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 transition-all">Check Answer</button>
                 <button id="btn-practice-model" class="flex-1 px-4 py-2 text-sm sm:text-base bg-purple-600 text-white font-medium rounded-lg shadow-sm hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all">Model Solution</button>
             </div>
-            
+
             <!-- Mobile Whiteboard Toggle -->
             <div id="mobile-wb-toggle" class="mb-3 text-center lg:hidden">
                 <button id="btn-toggle-whiteboard" class="w-full px-4 py-2 text-sm sm:text-base bg-gray-200 text-gray-800 font-medium rounded-lg shadow-sm hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-all flex items-center justify-center gap-2">
@@ -287,13 +288,41 @@
                 <canvas id="wb-canvas" class="w-full h-full cursor-crosshair touch-none"></canvas>
             </div>
         </div>
-        
+
+        <!-- UNLOCK MODAL -->
+        <div id="unlock-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+            <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
+                <h3 id="unlock-modal-title" class="text-lg font-bold mb-2 text-gray-800">Unlock All GCSE Maths Equations</h3>
+                <p id="unlock-modal-desc" class="text-sm text-gray-600 mb-4">
+                    The free starter version includes the first 3 formulas. Unlock all Foundation and Higher tier formulas, practice generators, and worksheets.
+                </p>
+
+                <div class="space-y-2.5">
+                    <button id="btn-unlock-purchase" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg text-sm transition-colors">
+                        Unlock Full Access (Test Unlock)
+                    </button>
+                    <button id="btn-unlock-restore" type="button" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg text-sm transition-colors">
+                        Restore Purchases
+                    </button>
+                    <button id="btn-unlock-reset" type="button" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-medium py-2 px-4 rounded-lg text-xs transition-colors">
+                        Reset to Free Starter (Testing)
+                    </button>
+                </div>
+
+                <div id="unlock-status-msg" class="mt-3 text-xs text-center text-gray-600 min-h-[1rem]"></div>
+
+                <div class="mt-3 flex justify-end">
+                    <button id="btn-close-unlock" type="button" class="text-gray-500 hover:text-gray-700 px-3 py-1.5 text-sm font-medium">Close</button>
+                </div>
+            </div>
+        </div>
+
         <!-- WORKSHEET MODAL -->
         <div id="worksheet-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
             <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
                 <h3 class="text-lg font-bold mb-4 text-gray-800">Generate Worksheet</h3>
                 <p class="text-sm text-gray-600 mb-4">Choose what you'd like to download. Questions and answers are generated separately.</p>
-                
+
                 <div class="space-y-3">
                     <div class="border rounded-lg p-3">
                         <h4 class="font-medium text-gray-700 mb-2">Word Document (.doc)</h4>
@@ -302,7 +331,7 @@
                             <button class="flex-1 bg-teal-50 text-teal-700 px-3 py-2 rounded text-sm hover:bg-teal-100 font-medium transition-colors" onclick="downloadWorksheet('word', 'answers')">Answers</button>
                         </div>
                     </div>
-                    
+
                     <div class="border rounded-lg p-3">
                         <h4 class="font-medium text-gray-700 mb-2">PDF Document (.pdf)</h4>
                         <div class="flex gap-2">
@@ -311,7 +340,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="mt-4 flex justify-end">
                     <button class="text-gray-500 hover:text-gray-700 px-4 py-2 font-medium" onclick="closeWorksheetModal()">Cancel</button>
                 </div>
@@ -324,17 +353,17 @@
             <button class="key-btn" data-value="8">8</button>
             <button class="key-btn" data-value="9">9</button>
             <button class="key-btn key-btn-action" data-value="DEL">⌫</button>
-            
+
             <button class="key-btn" data-value="4">4</button>
             <button class="key-btn" data-value="5">5</button>
             <button class="key-btn" data-value="6">6</button>
             <button class="key-btn key-btn-action" data-value="C">C</button>
-            
+
             <button class="key-btn" data-value="1">1</button>
             <button class="key-btn" data-value="2">2</button>
             <button class="key-btn" data-value="3">3</button>
-            <button class="key-btn key-btn-op" data-value="x10">x10<sup>n</sup></button>
-            
+            <button class="key-btn key-btn-op" data-value="x10">×10<sup>n</sup></button>
+
             <button class="key-btn" data-value="-">-</button>
             <button class="key-btn" data-value="0">0</button>
             <button class="key-btn" data-value=".">.</button>
@@ -345,277 +374,281 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const UNLOCK_STORAGE_KEY = 'aqagcsemths_pro_unlocked';
+
             // --- DATA ---
             const allEquations = [
-                { 
-                    name: "Area of a Trapezium", 
-                    formula: "A = 0.5 x (a + b) x h", 
-                    variables: { 
-                        A: { label: "Area (A)", unit: "cm²", conversions: [{ name: "m²", unit: "m²", factor: 0.0001 }] }, 
-                        a: { label: "Parallel Side 1 (a)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] }, 
-                        b: { label: "Parallel Side 2 (b)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] }, 
-                        h: { label: "Perp. Height (h)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] } 
-                    }, 
-                    solve: { 
-                        A: (a, b, h) => 0.5 * (a + b) * h, 
-                        a: (A, b, h) => (2 * A) / h - b, 
-                        b: (A, a, h) => (2 * A) / h - a, 
-                        h: (A, a, b) => (2 * A) / (a + b) 
-                    }, 
-                    rearranged: { A: "A = 0.5 x (a + b) x h", a: "a = (2 x A) / h - b", b: "b = (2 x A) / h - a", h: "h = (2 x A) / (a + b)" }, 
-                    contexts: [ 
+                {
+                    name: "Area of a Trapezium",
+                    formula: "A = 0.5 × (a + b) × h",
+                    variables: {
+                        A: { label: "Area (A)", unit: "cm²", conversions: [{ name: "m²", unit: "m²", factor: 0.0001 }] },
+                        a: { label: "Parallel Side 1 (a)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] },
+                        b: { label: "Parallel Side 2 (b)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] },
+                        h: { label: "Perp. Height (h)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] }
+                    },
+                    solve: {
+                        A: (a, b, h) => 0.5 * (a + b) * h,
+                        a: (A, b, h) => (2 * A) / h - b,
+                        b: (A, a, h) => (2 * A) / h - a,
+                        h: (A, a, b) => (2 * A) / (a + b)
+                    },
+                    rearranged: { A: "A = 0.5 × (a + b) × h", a: "a = (2 × A) / h - b", b: "b = (2 × A) / h - a", h: "h = (2 × A) / (a + b)" },
+                    contexts: [
                         { text: "A trapezium has parallel sides of length {a} and {b}, and a perpendicular height of {h}.", vars: { a: [2, 20], b: [2, 20], h: [1, 15] } },
                         { text: "The area of a trapezium is {A}. The parallel sides are {a} and {b}.", vars: { A: [10, 100], a: [2, 10], b: [2, 10] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Volume of a Prism", 
-                    formula: "V = A x l", 
-                    variables: { 
-                        V: { label: "Volume (V)", unit: "cm³" }, 
-                        A: { label: "Cross-Section Area (A)", unit: "cm²" }, 
-                        l: { label: "Length (l)", unit: "cm" } 
-                    }, 
-                    solve: { V: (A, l) => A * l, A: (V, l) => V / l, l: (V, A) => V / A }, 
-                    rearranged: { V: "V = A x l", A: "A = V / l", l: "l = V / A" }, 
-                    contexts: [ 
+                {
+                    name: "Volume of a Prism",
+                    formula: "V = A × l",
+                    variables: {
+                        V: { label: "Volume (V)", unit: "cm³" },
+                        A: { label: "Cross-Section Area (A)", unit: "cm²" },
+                        l: { label: "Length (l)", unit: "cm" }
+                    },
+                    solve: { V: (A, l) => A * l, A: (V, l) => V / l, l: (V, A) => V / A },
+                    rearranged: { V: "V = A × l", A: "A = V / l", l: "l = V / A" },
+                    contexts: [
                         { text: "A prism has a cross-sectional area of {A} and a length of {l}.", vars: { A: [5, 50], l: [2, 20] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Circumference of a Circle", 
-                    formula: "C = 2 x π x r", 
-                    variables: { 
-                        C: { label: "Circumference (C)", unit: "cm" }, 
-                        r: { label: "Radius (r)", unit: "cm" } 
-                    }, 
-                    solve: { C: (r) => 2 * Math.PI * r, r: (C) => C / (2 * Math.PI) }, 
-                    rearranged: { C: "C = 2 x π x r", r: "r = C / (2 x π)" }, 
-                    contexts: [ 
+                {
+                    name: "Circumference of a Circle",
+                    formula: "C = 2 × π × r",
+                    variables: {
+                        C: { label: "Circumference (C)", unit: "cm" },
+                        r: { label: "Radius (r)", unit: "cm" }
+                    },
+                    solve: { C: (r) => 2 * Math.PI * r, r: (C) => C / (2 * Math.PI) },
+                    rearranged: { C: "C = 2 × π × r", r: "r = C / (2 × π)" },
+                    contexts: [
                         { text: "A circle has a radius of {r}.", vars: { r: [1, 30] } },
                         { text: "A circular track has a circumference of {C}.", vars: { C: [50, 400] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Area of a Circle", 
-                    formula: "A = π x r²", 
-                    variables: { 
-                        A: { label: "Area (A)", unit: "cm²" }, 
-                        r: { label: "Radius (r)", unit: "cm" } 
-                    }, 
-                    solve: { A: (r) => Math.PI * (r ** 2), r: (A) => Math.sqrt(A / Math.PI) }, 
-                    rearranged: { A: "A = π x r²", r: "r = √(A / π)" }, 
-                    contexts: [ 
+                {
+                    name: "Area of a Circle",
+                    formula: "A = π × r²",
+                    variables: {
+                        A: { label: "Area (A)", unit: "cm²" },
+                        r: { label: "Radius (r)", unit: "cm" }
+                    },
+                    solve: { A: (r) => Math.PI * (r ** 2), r: (A) => Math.sqrt(A / Math.PI) },
+                    rearranged: { A: "A = π × r²", r: "r = √(A / π)" },
+                    contexts: [
                         { text: "A circle has a radius of {r}.", vars: { r: [1, 20] } },
                         { text: "A circular field has an area of {A}.", vars: { A: [100, 1000] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Pythagoras' Theorem", 
-                    formula: "a² + b² = c²", 
-                    variables: { 
-                        c: { label: "Hypotenuse (c)", unit: "cm" }, 
-                        a: { label: "Shorter Side 1 (a)", unit: "cm" }, 
-                        b: { label: "Shorter Side 2 (b)", unit: "cm" } 
-                    }, 
-                    solve: { 
-                        c: (a, b) => Math.sqrt((a ** 2) + (b ** 2)), 
-                        a: (c, b) => Math.sqrt((c ** 2) - (b ** 2)), 
-                        b: (c, a) => Math.sqrt((c ** 2) - (a ** 2)) 
-                    }, 
-                    rearranged: { c: "c = √(a² + b²)", a: "a = √(c² - b²)", b: "b = √(c² - a²)" }, 
-                    contexts: [ 
+                {
+                    name: "Pythagoras' Theorem",
+                    formula: "a² + b² = c²",
+                    variables: {
+                        c: { label: "Hypotenuse (c)", unit: "cm" },
+                        a: { label: "Shorter Side 1 (a)", unit: "cm" },
+                        b: { label: "Shorter Side 2 (b)", unit: "cm" }
+                    },
+                    solve: {
+                        c: (a, b) => Math.sqrt((a ** 2) + (b ** 2)),
+                        a: (c, b) => Math.sqrt((c ** 2) - (b ** 2)),
+                        b: (c, a) => Math.sqrt((c ** 2) - (a ** 2))
+                    },
+                    rearranged: { c: "c = √(a² + b²)", a: "a = √(c² - b²)", b: "b = √(c² - a²)" },
+                    contexts: [
                         { text: "A right-angled triangle has shorter sides of length {a} and {b}.", vars: { a: [3, 15], b: [4, 20] } },
                         { text: "A right-angled triangle has a hypotenuse of {c} and one shorter side of {a}.", vars: { c: [10, 25], a: [3, 9] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Trigonometry (Sine)", 
-                    formula: "sin A = a / c", 
-                    variables: { 
-                        angleA: { label: "Angle (A)", unit: "°" }, 
-                        a: { label: "Opposite (a)", unit: "cm" }, 
-                        c: { label: "Hypotenuse (c)", unit: "cm" } 
-                    }, 
-                    solve: { 
-                        angleA: (a, c) => Math.asin(a / c) * (180 / Math.PI), 
-                        a: (angleA, c) => Math.sin(angleA * (Math.PI / 180)) * c, 
-                        c: (angleA, a) => a / Math.sin(angleA * (Math.PI / 180)) 
-                    }, 
-                    rearranged: { angleA: "A = sin⁻¹(a / c)", a: "a = sin(A) x c", c: "c = a / sin(A)" }, 
-                    contexts: [ 
+                {
+                    name: "Trigonometry (Sine)",
+                    formula: "sin A = a / c",
+                    variables: {
+                        angleA: { label: "Angle (A)", unit: "°" },
+                        a: { label: "Opposite (a)", unit: "cm" },
+                        c: { label: "Hypotenuse (c)", unit: "cm" }
+                    },
+                    solve: {
+                        angleA: (a, c) => Math.asin(a / c) * (180 / Math.PI),
+                        a: (angleA, c) => Math.sin(angleA * (Math.PI / 180)) * c,
+                        c: (angleA, a) => a / Math.sin(angleA * (Math.PI / 180))
+                    },
+                    rearranged: { angleA: "A = sin⁻¹(a / c)", a: "a = sin(A) × c", c: "c = a / sin(A)" },
+                    contexts: [
                         { text: "In a right-angled triangle, the opposite side is {a} and the hypotenuse is {c}.", vars: { a: [3, 15], c: [16, 30] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Trigonometry (Cosine)", 
-                    formula: "cos A = b / c", 
-                    variables: { 
-                        angleA: { label: "Angle (A)", unit: "°" }, 
-                        b: { label: "Adjacent (b)", unit: "cm" }, 
-                        c: { label: "Hypotenuse (c)", unit: "cm" } 
-                    }, 
-                    solve: { 
-                        angleA: (b, c) => Math.acos(b / c) * (180 / Math.PI), 
-                        b: (angleA, c) => Math.cos(angleA * (Math.PI / 180)) * c, 
-                        c: (angleA, b) => b / Math.cos(angleA * (Math.PI / 180)) 
-                    }, 
-                    rearranged: { angleA: "A = cos⁻¹(b / c)", b: "b = cos(A) x c", c: "c = b / cos(A)" }, 
-                    contexts: [ 
+                {
+                    name: "Trigonometry (Cosine)",
+                    formula: "cos A = b / c",
+                    variables: {
+                        angleA: { label: "Angle (A)", unit: "°" },
+                        b: { label: "Adjacent (b)", unit: "cm" },
+                        c: { label: "Hypotenuse (c)", unit: "cm" }
+                    },
+                    solve: {
+                        angleA: (b, c) => Math.acos(b / c) * (180 / Math.PI),
+                        b: (angleA, c) => Math.cos(angleA * (Math.PI / 180)) * c,
+                        c: (angleA, b) => b / Math.cos(angleA * (Math.PI / 180))
+                    },
+                    rearranged: { angleA: "A = cos⁻¹(b / c)", b: "b = cos(A) × c", c: "c = b / cos(A)" },
+                    contexts: [
                         { text: "In a right-angled triangle, the adjacent side is {b} and the hypotenuse is {c}.", vars: { b: [4, 15], c: [16, 30] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Trigonometry (Tangent)", 
-                    formula: "tan A = a / b", 
-                    variables: { 
-                        angleA: { label: "Angle (A)", unit: "°" }, 
-                        a: { label: "Opposite (a)", unit: "cm" }, 
-                        b: { label: "Adjacent (b)", unit: "cm" } 
-                    }, 
-                    solve: { 
-                        angleA: (a, b) => Math.atan(a / b) * (180 / Math.PI), 
-                        a: (angleA, b) => Math.tan(angleA * (Math.PI / 180)) * b, 
-                        b: (angleA, a) => a / Math.tan(angleA * (Math.PI / 180)) 
-                    }, 
-                    rearranged: { angleA: "A = tan⁻¹(a / b)", a: "a = tan(A) x b", b: "b = a / tan(A)" }, 
-                    contexts: [ 
+                {
+                    name: "Trigonometry (Tangent)",
+                    formula: "tan A = a / b",
+                    variables: {
+                        angleA: { label: "Angle (A)", unit: "°" },
+                        a: { label: "Opposite (a)", unit: "cm" },
+                        b: { label: "Adjacent (b)", unit: "cm" }
+                    },
+                    solve: {
+                        angleA: (a, b) => Math.atan(a / b) * (180 / Math.PI),
+                        a: (angleA, b) => Math.tan(angleA * (Math.PI / 180)) * b,
+                        b: (angleA, a) => a / Math.tan(angleA * (Math.PI / 180))
+                    },
+                    rearranged: { angleA: "A = tan⁻¹(a / b)", a: "a = tan(A) × b", b: "b = a / tan(A)" },
+                    contexts: [
                         { text: "In a right-angled triangle, the opposite side is {a} and the adjacent side is {b}.", vars: { a: [3, 20], b: [3, 20] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Compound Interest", 
-                    formula: "Total = P(1 + r/100)ⁿ", 
-                    variables: { 
-                        Total: { label: "Total Accrued", unit: "£" }, 
-                        P: { label: "Principal (P)", unit: "£" }, 
-                        r: { label: "Interest Rate (r)", unit: "%" }, 
-                        n: { label: "Time Periods (n)", unit: "years" } 
-                    }, 
-                    solve: { 
-                        Total: (P, r, n) => P * Math.pow(1 + (r / 100), n), 
+                {
+                    name: "Compound Interest",
+                    formula: "Total = P(1 + r/100)ⁿ",
+                    variables: {
+                        Total: { label: "Total Accrued", unit: "£" },
+                        P: { label: "Principal (P)", unit: "£" },
+                        r: { label: "Interest Rate (r)", unit: "%" },
+                        n: { label: "Time Periods (n)", unit: "years" }
+                    },
+                    solve: {
+                        Total: (P, r, n) => P * Math.pow(1 + (r / 100), n),
                         P: (Total, r, n) => Total / Math.pow(1 + (r / 100), n),
                         r: (Total, P, n) => 100 * (Math.pow(Total / P, 1 / n) - 1),
                         n: (Total, P, r) => Math.log(Total / P) / Math.log(1 + (r / 100))
-                    }, 
-                    rearranged: { Total: "Total = P x (1 + r/100)ⁿ", P: "P = Total / (1 + r/100)ⁿ", r: "r = 100 x ((Total / P)^(1/n) - 1)", n: "n = ln(Total/P) / ln(1 + r/100)" }, 
-                    contexts: [ 
+                    },
+                    rearranged: { Total: "Total = P × (1 + r/100)ⁿ", P: "P = Total / (1 + r/100)ⁿ", r: "r = 100 × ((Total / P)^(1/n) - 1)", n: "n = ln(Total/P) / ln(1 + r/100)" },
+                    contexts: [
                         { text: "An investment of {P} is left for {n} at an annual interest rate of {r}.", vars: { P: [1000, 10000], n: [2, 10], r: [1.5, 7.5] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Probability (OR Rule)", 
-                    formula: "P(A or B) = P(A) + P(B) - P(A and B)", 
-                    variables: { 
-                        P_AorB: { label: "P(A or B)", unit: "" }, 
-                        P_A: { label: "P(A)", unit: "" }, 
-                        P_B: { label: "P(B)", unit: "" }, 
-                        P_AandB: { label: "P(A and B)", unit: "" } 
-                    }, 
-                    solve: { 
-                        P_AorB: (P_A, P_B, P_AandB) => P_A + P_B - P_AandB, 
+                {
+                    name: "Probability (OR Rule)",
+                    formula: "P(A or B) = P(A) + P(B) - P(A and B)",
+                    variables: {
+                        P_AorB: { label: "P(A or B)", unit: "" },
+                        P_A: { label: "P(A)", unit: "" },
+                        P_B: { label: "P(B)", unit: "" },
+                        P_AandB: { label: "P(A and B)", unit: "" }
+                    },
+                    solve: {
+                        P_AorB: (P_A, P_B, P_AandB) => P_A + P_B - P_AandB,
                         P_A: (P_AorB, P_B, P_AandB) => P_AorB - P_B + P_AandB,
                         P_B: (P_AorB, P_A, P_AandB) => P_AorB - P_A + P_AandB,
                         P_AandB: (P_AorB, P_A, P_B) => P_A + P_B - P_AorB
-                    }, 
-                    rearranged: { P_AorB: "P(A or B) = P(A) + P(B) - P(A and B)", P_A: "P(A) = P(A or B) - P(B) + P(A and B)", P_B: "P(B) = P(A or B) - P(A) + P(A and B)", P_AandB: "P(A and B) = P(A) + P(B) - P(A or B)" }, 
-                    contexts: [ 
+                    },
+                    rearranged: { P_AorB: "P(A or B) = P(A) + P(B) - P(A and B)", P_A: "P(A) = P(A or B) - P(B) + P(A and B)", P_B: "P(B) = P(A or B) - P(A) + P(A and B)", P_AandB: "P(A and B) = P(A) + P(B) - P(A or B)" },
+                    contexts: [
                         { text: "The probability of event A is {P_A}, event B is {P_B}, and both is {P_AandB}.", vars: { P_A: [0.3, 0.5], P_B: [0.3, 0.4], P_AandB: [0.1, 0.2] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Sine Rule", 
+                {
+                    name: "Sine Rule",
                     formula: "a / sin(A) = b / sin(B)",
                     note: "HT Only",
-                    variables: { 
-                        a: { label: "Side (a)", unit: "cm" }, 
-                        angleA: { label: "Angle (A)", unit: "°" }, 
-                        b: { label: "Side (b)", unit: "cm" }, 
-                        angleB: { label: "Angle (B)", unit: "°" } 
-                    }, 
-                    solve: { 
-                        a: (angleA, b, angleB) => (b * Math.sin(angleA * (Math.PI / 180))) / Math.sin(angleB * (Math.PI / 180)), 
-                        angleA: (a, b, angleB) => Math.asin((a * Math.sin(angleB * (Math.PI / 180))) / b) * (180 / Math.PI), 
+                    variables: {
+                        a: { label: "Side (a)", unit: "cm" },
+                        angleA: { label: "Angle (A)", unit: "°" },
+                        b: { label: "Side (b)", unit: "cm" },
+                        angleB: { label: "Angle (B)", unit: "°" }
+                    },
+                    solve: {
+                        a: (angleA, b, angleB) => (b * Math.sin(angleA * (Math.PI / 180))) / Math.sin(angleB * (Math.PI / 180)),
+                        angleA: (a, b, angleB) => Math.asin((a * Math.sin(angleB * (Math.PI / 180))) / b) * (180 / Math.PI),
                         b: (a, angleA, angleB) => (a * Math.sin(angleB * (Math.PI / 180))) / Math.sin(angleA * (Math.PI / 180)),
                         angleB: (a, angleA, b) => Math.asin((b * Math.sin(angleA * (Math.PI / 180))) / a) * (180 / Math.PI)
-                    }, 
-                    rearranged: { 
-                        a: "a = (b x sin(A)) / sin(B)", 
-                        angleA: "A = sin⁻¹((a x sin(B)) / b)", 
-                        b: "b = (a x sin(B)) / sin(A)", 
-                        angleB: "B = sin⁻¹((b x sin(A)) / a)" 
-                    }, 
-                    contexts: [ 
+                    },
+                    rearranged: {
+                        a: "a = (b × sin(A)) / sin(B)",
+                        angleA: "A = sin⁻¹((a × sin(B)) / b)",
+                        b: "b = (a × sin(B)) / sin(A)",
+                        angleB: "B = sin⁻¹((b × sin(A)) / a)"
+                    },
+                    contexts: [
                         { text: "In triangle ABC, side b is {b}, angle A is {angleA}, and angle B is {angleB}.", vars: { b: [5, 20], angleA: [30, 80], angleB: [30, 80] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Cosine Rule", 
+                {
+                    name: "Cosine Rule",
                     formula: "a² = b² + c² - 2bc cos(A)",
                     note: "HT Only",
-                    variables: { 
-                        a: { label: "Side (a)", unit: "cm" }, 
-                        b: { label: "Side (b)", unit: "cm" }, 
-                        c: { label: "Side (c)", unit: "cm" }, 
-                        angleA: { label: "Angle (A)", unit: "°" } 
-                    }, 
-                    solve: { 
-                        a: (b, c, angleA) => Math.sqrt((b ** 2) + (c ** 2) - 2 * b * c * Math.cos(angleA * (Math.PI / 180))), 
-                        b: (a, c, angleA) => { let cosA = Math.cos(angleA * (Math.PI / 180)); return c * cosA + Math.sqrt((a ** 2) - (c ** 2) * (1 - cosA ** 2)); }, 
+                    variables: {
+                        a: { label: "Side (a)", unit: "cm" },
+                        b: { label: "Side (b)", unit: "cm" },
+                        c: { label: "Side (c)", unit: "cm" },
+                        angleA: { label: "Angle (A)", unit: "°" }
+                    },
+                    solve: {
+                        a: (b, c, angleA) => Math.sqrt((b ** 2) + (c ** 2) - 2 * b * c * Math.cos(angleA * (Math.PI / 180))),
+                        b: (a, c, angleA) => { let cosA = Math.cos(angleA * (Math.PI / 180)); return c * cosA + Math.sqrt((a ** 2) - (c ** 2) * (1 - cosA ** 2)); },
                         c: (a, b, angleA) => { let cosA = Math.cos(angleA * (Math.PI / 180)); return b * cosA + Math.sqrt((a ** 2) - (b ** 2) * (1 - cosA ** 2)); },
                         angleA: (a, b, c) => Math.acos(((b ** 2) + (c ** 2) - (a ** 2)) / (2 * b * c)) * (180 / Math.PI)
-                    }, 
-                    rearranged: { 
-                        a: "a = √(b² + c² - 2bc cos(A))", 
-                        b: "b = c x cos(A) + √(a² - c² x sin²(A))", 
-                        c: "c = b x cos(A) + √(a² - b² x sin²(A))", 
-                        angleA: "A = cos⁻¹((b² + c² - a²) / (2bc))" 
-                    }, 
-                    contexts: [ 
+                    },
+                    rearranged: {
+                        a: "a = √(b² + c² - 2bc cos(A))",
+                        b: "b = c × cos(A) + √(a² - c² × sin²(A))",
+                        c: "c = b × cos(A) + √(a² - b² × sin²(A))",
+                        angleA: "A = cos⁻¹((b² + c² - a²) / (2bc))"
+                    },
+                    contexts: [
                         { text: "In triangle ABC, side b is {b}, side c is {c}, and angle A is {angleA}.", vars: { b: [5, 20], c: [5, 20], angleA: [30, 120] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Area of a Triangle (Sine)", 
-                    formula: "Area = 0.5 x a x b x sin(C)",
+                {
+                    name: "Area of a Triangle (Sine)",
+                    formula: "Area = 0.5 × a × b × sin(C)",
                     note: "HT Only",
-                    variables: { 
-                        Area: { label: "Area", unit: "cm²" }, 
-                        a: { label: "Side (a)", unit: "cm" }, 
-                        b: { label: "Side (b)", unit: "cm" }, 
-                        angleC: { label: "Included Angle (C)", unit: "°" } 
-                    }, 
-                    solve: { 
-                        Area: (a, b, angleC) => 0.5 * a * b * Math.sin(angleC * (Math.PI / 180)), 
-                        a: (Area, b, angleC) => (2 * Area) / (b * Math.sin(angleC * (Math.PI / 180))), 
+                    variables: {
+                        Area: { label: "Area", unit: "cm²" },
+                        a: { label: "Side (a)", unit: "cm" },
+                        b: { label: "Side (b)", unit: "cm" },
+                        angleC: { label: "Included Angle (C)", unit: "°" }
+                    },
+                    solve: {
+                        Area: (a, b, angleC) => 0.5 * a * b * Math.sin(angleC * (Math.PI / 180)),
+                        a: (Area, b, angleC) => (2 * Area) / (b * Math.sin(angleC * (Math.PI / 180))),
                         b: (Area, a, angleC) => (2 * Area) / (a * Math.sin(angleC * (Math.PI / 180))),
                         angleC: (Area, a, b) => Math.asin((2 * Area) / (a * b)) * (180 / Math.PI)
-                    }, 
-                    rearranged: { Area: "Area = 0.5 x a x b x sin(C)", a: "a = (2 x Area) / (b x sin(C))", b: "b = (2 x Area) / (a x sin(C))", angleC: "C = sin⁻¹((2 x Area) / (a x b))" }, 
-                    contexts: [ 
+                    },
+                    rearranged: { Area: "Area = 0.5 × a × b × sin(C)", a: "a = (2 × Area) / (b × sin(C))", b: "b = (2 × Area) / (a × sin(C))", angleC: "C = sin⁻¹((2 × Area) / (a × b))" },
+                    contexts: [
                         { text: "A triangle has sides of {a} and {b} with an included angle of {angleC}.", vars: { a: [4, 20], b: [4, 20], angleC: [20, 160] } }
-                    ] 
+                    ]
                 },
-                { 
-                    name: "Probability (Conditional)", 
-                    formula: "P(A and B) = P(A given B) x P(B)",
+                {
+                    name: "Probability (Conditional)",
+                    formula: "P(A and B) = P(A given B) × P(B)",
                     note: "HT Only",
-                    variables: { 
-                        P_AandB: { label: "P(A and B)", unit: "" }, 
-                        P_AgivenB: { label: "P(A given B)", unit: "" }, 
-                        P_B: { label: "P(B)", unit: "" } 
-                    }, 
-                    solve: { 
-                        P_AandB: (P_AgivenB, P_B) => P_AgivenB * P_B, 
+                    variables: {
+                        P_AandB: { label: "P(A and B)", unit: "" },
+                        P_AgivenB: { label: "P(A given B)", unit: "" },
+                        P_B: { label: "P(B)", unit: "" }
+                    },
+                    solve: {
+                        P_AandB: (P_AgivenB, P_B) => P_AgivenB * P_B,
                         P_AgivenB: (P_AandB, P_B) => P_AandB / P_B,
                         P_B: (P_AandB, P_AgivenB) => P_AandB / P_AgivenB
-                    }, 
-                    rearranged: { P_AandB: "P(A and B) = P(A given B) x P(B)", P_AgivenB: "P(A given B) = P(A and B) / P(B)", P_B: "P(B) = P(A and B) / P(A given B)" }, 
-                    contexts: [ 
+                    },
+                    rearranged: { P_AandB: "P(A and B) = P(A given B) × P(B)", P_AgivenB: "P(A given B) = P(A and B) / P(B)", P_B: "P(B) = P(A and B) / P(A given B)" },
+                    contexts: [
                         { text: "The probability of event B is {P_B} and the probability of A given B is {P_AgivenB}.", vars: { P_B: [0.2, 0.8], P_AgivenB: [0.1, 0.9] } }
-                    ] 
+                    ]
                 }
             ];
+
+            const FREE_EQUATION_COUNT = 3;
 
             const tierData = {
                 foundation: allEquations.filter(eq => !eq.note || !eq.note.includes("HT Only")),
@@ -623,9 +656,11 @@
             };
 
             // --- STATE ---
+            let isProUnlocked = loadUnlockState();
             let currentTier = 'higher';
             let currentEquations = tierData[currentTier];
             let currentEquation;
+            let lastValidSelectIndex = '0';
             let isPracticeMode = false;
             let practiceProblem = { unknownVar: null, baseValues: {}, conversionsUsed: {}, minSigFigs: 3, correctAnswer: null, doSigFigCheck: false, steps: null };
             let isDrawing = false;
@@ -634,7 +669,7 @@
             let historyIndex = -1;
             let isRestoringHistory = false;
             let currentWorksheetData = null;
-            
+
             let undoStack = [];
             let isErasing = false;
 
@@ -643,26 +678,76 @@
             const equationSelect = document.getElementById('equation-select');
             const resultDisplay = document.getElementById('result-display');
             const keypad = document.getElementById('custom-keypad');
-            
+            const accessBadge = document.getElementById('access-badge');
+            const unlockModal = document.getElementById('unlock-modal');
+            const unlockStatusMsg = document.getElementById('unlock-status-msg');
+
             const wbCanvas = document.getElementById('wb-canvas');
             let wbCtx = wbCanvas.getContext('2d');
+
+            // --- UNLOCK STATE HELPERS ---
+            function loadUnlockState() {
+                try {
+                    return localStorage.getItem(UNLOCK_STORAGE_KEY) === 'true';
+                } catch (err) {
+                    return false;
+                }
+            }
+
+            function saveUnlockState(unlocked) {
+                isProUnlocked = Boolean(unlocked);
+                try {
+                    localStorage.setItem(UNLOCK_STORAGE_KEY, isProUnlocked ? 'true' : 'false');
+                } catch (err) {
+                    console.warn('Unable to persist unlock state:', err);
+                }
+                updateAccessBadge();
+            }
+
+            function isEquationIndexUnlocked(index) {
+                return isProUnlocked || Number(index) < FREE_EQUATION_COUNT;
+            }
+
+            function updateAccessBadge() {
+                if (!accessBadge) return;
+                if (isProUnlocked) {
+                    accessBadge.textContent = 'Full Access Unlocked';
+                    accessBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                } else {
+                    accessBadge.textContent = `Free Starter (First ${FREE_EQUATION_COUNT} Formulas)`;
+                    accessBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                }
+            }
+
+            function openUnlockModal(lockedEqName = null) {
+                const titleEl = document.getElementById('unlock-modal-title');
+                const descEl = document.getElementById('unlock-modal-desc');
+                unlockStatusMsg.textContent = '';
+
+                if (lockedEqName) {
+                    titleEl.textContent = `Unlock "${lockedEqName}"`;
+                    descEl.textContent = `${lockedEqName} is part of Full Access. Only the first ${FREE_EQUATION_COUNT} equations are included in the free starter version.`;
+                } else {
+                    titleEl.textContent = 'Unlock All GCSE Maths Equations';
+                    descEl.textContent = `The free starter version includes the first ${FREE_EQUATION_COUNT} formulas. Unlock all Foundation and Higher tier formulas, practice generators, and worksheets.`;
+                }
+                unlockModal.classList.remove('hidden');
+            }
+
+            function closeUnlockModal() {
+                unlockModal.classList.add('hidden');
+            }
 
             // --- HELPERS ---
             const superscriptMap = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '⁺' };
             const superscriptReverseMap = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
             function toSuperscript(str) { return String(str).split('').map(char => superscriptMap[char] || char).join(''); }
-            
-            function isStandardFormAppropriate(val) {
-                if (val === 0) return false;
-                const abs = Math.abs(val);
-                return abs >= 100000 || abs < 0.0001; 
-            }
 
             function formatExponentialString(strOrNum) {
                 const str = String(strOrNum);
                 const match = str.match(/(-?\d+\.?\d*)e([+-]?\d+)/);
                 if (match) {
-                     return `${match[1]} x 10${toSuperscript(match[2].replace('+', ''))}`;
+                     return `${match[1]} × 10${toSuperscript(match[2].replace('+', ''))}`;
                 }
                 const num = parseFloat(str);
                 if (!isNaN(num)) {
@@ -672,9 +757,7 @@
                 }
                 return str;
             }
-            
-            function toSigFigs(num, sigFigs) { return parseFloat(num.toPrecision(sigFigs)); }
-            
+
             function getSymbol(key) {
                 if (!currentEquation || !currentEquation.variables[key]) return key;
                 const label = currentEquation.variables[key].label;
@@ -685,38 +768,64 @@
                 const simpleSymbol = label.match(/\((\w)\)/);
                 return (simpleSymbol && simpleSymbol[1]) ? simpleSymbol[1] : key;
             }
-            
+
             function parseInput(valStr) {
                 if (!valStr) return NaN;
                 let cleanStr = valStr.toString().toLowerCase();
                 cleanStr = cleanStr.split('').map(char => superscriptReverseMap[char] || char).join('');
-                cleanStr = cleanStr.replace(/\s/g, '').replace(/x10\^?/g, 'e').replace(/\^/g, '').replace(/,/g, '');      
+                cleanStr = cleanStr.replace(/\s/g, '').replace(/×10\^?|x10\^?/g, 'e').replace(/\^/g, '').replace(/,/g, '');
                 return parseFloat(cleanStr);
             }
 
             // --- INITIALIZATION ---
             function init() {
+                updateAccessBadge();
                 populateEquationSelect();
-                onEquationChange(); 
+                onEquationChange();
                 updateUIForMode();
+
+                document.getElementById('btn-open-unlock').addEventListener('click', () => openUnlockModal());
+                document.getElementById('btn-close-unlock').addEventListener('click', closeUnlockModal);
+                document.getElementById('btn-unlock-purchase').addEventListener('click', () => {
+                    saveUnlockState(true);
+                    unlockStatusMsg.textContent = 'Full access unlocked and saved locally.';
+                    populateEquationSelect();
+                    setTimeout(closeUnlockModal, 600);
+                });
+                document.getElementById('btn-unlock-restore').addEventListener('click', () => {
+                    if (loadUnlockState()) {
+                        saveUnlockState(true);
+                        unlockStatusMsg.textContent = 'Restored local Full Access entitlement.';
+                        populateEquationSelect();
+                    } else {
+                        unlockStatusMsg.textContent = 'No prior unlock found on this device.';
+                    }
+                });
+                document.getElementById('btn-unlock-reset').addEventListener('click', () => {
+                    saveUnlockState(false);
+                    populateEquationSelect();
+                    equationSelect.value = '0';
+                    onEquationChange();
+                    unlockStatusMsg.textContent = 'Reset to Free Starter tier.';
+                });
 
                 document.getElementById('tier-foundation').addEventListener('click', () => setTier('foundation'));
                 document.getElementById('tier-higher').addEventListener('click', () => setTier('higher'));
                 document.getElementById('mode-calc').addEventListener('click', () => setMode(false));
                 document.getElementById('mode-practice').addEventListener('click', () => setMode(true));
                 equationSelect.addEventListener('change', onEquationChange);
-                
+
                 document.getElementById('btn-calculate').addEventListener('click', handleCalculateClick);
-                
+
                 document.getElementById('btn-practice-new').addEventListener('click', handleNewProblemClick);
                 document.getElementById('btn-practice-back').addEventListener('click', handleBackClick);
                 document.getElementById('btn-practice-forward').addEventListener('click', handleForwardClick);
-                
+
                 document.getElementById('btn-clear').addEventListener('click', () => { clearAllInputs(); setResult('', 'default'); });
-                
+
                 document.getElementById('btn-practice-check').addEventListener('click', handleCheckClick);
                 document.getElementById('btn-practice-model').addEventListener('click', handleModelSolutionClick);
-                
+
                 document.getElementById('btn-export-question').addEventListener('click', exportQuestion);
                 document.getElementById('btn-generate-worksheet').addEventListener('click', generateWorksheet);
 
@@ -725,7 +834,7 @@
                 document.getElementById('wb-eraser-btn').addEventListener('click', toggleEraser);
                 document.getElementById('wb-undo-btn').addEventListener('click', undoWhiteboard);
                 document.getElementById('wb-clear-btn').addEventListener('click', clearWhiteboard);
-                
+
                 wbCanvas.addEventListener('mousedown', startDrawing);
                 wbCanvas.addEventListener('mousemove', draw);
                 wbCanvas.addEventListener('mouseup', stopDrawing);
@@ -733,22 +842,22 @@
                 wbCanvas.addEventListener('touchstart', handleTouchStart, { passive: false });
                 wbCanvas.addEventListener('touchmove', handleTouchMove, { passive: false });
                 wbCanvas.addEventListener('touchend', stopDrawing);
-                
+
                 const resizeObserver = new ResizeObserver(() => { window.requestAnimationFrame(resizeCanvas); });
                 const wbContainer = document.getElementById('whiteboard-container');
                 if(wbContainer) resizeObserver.observe(wbContainer);
                 window.addEventListener('resize', resizeCanvas);
-                
+
                 const keys = document.querySelectorAll('.key-btn');
                 keys.forEach(btn => {
                     btn.addEventListener('mousedown', (e) => {
-                        e.preventDefault(); 
+                        e.preventDefault();
                         if (!activeInput) return;
-                        
+
                         const val = btn.dataset.value;
                         const currentVal = activeInput.value;
                         const cursor = activeInput.selectionStart;
-                        const x10Index = currentVal.indexOf('x10');
+                        const x10Index = currentVal.indexOf('×10');
                         const isInExponent = x10Index !== -1 && cursor > x10Index;
 
                         if (val === 'DEL') {
@@ -768,7 +877,7 @@
                         } else if (val === 'x10') {
                             const before = currentVal.slice(0, cursor);
                             const after = currentVal.slice(cursor);
-                            activeInput.value = before + 'x10' + after;
+                            activeInput.value = before + '×10' + after;
                             activeInput.setSelectionRange(cursor + 3, cursor + 3);
                         } else {
                             let charToAdd = val;
@@ -780,11 +889,11 @@
                             activeInput.value = before + charToAdd + after;
                             activeInput.setSelectionRange(cursor + charToAdd.length, cursor + charToAdd.length);
                         }
-                        
+
                         if (!isPracticeMode) highlightCalculable(activeInput);
                     });
                 });
-                
+
                 calculatorUI.addEventListener('input', (e) => {
                     if (e.target.tagName === 'INPUT' && !isPracticeMode) highlightCalculable(e.target);
                 });
@@ -803,7 +912,7 @@
                         const wbContainer = document.getElementById('whiteboard-container');
                         const wbRect = wbContainer.getBoundingClientRect();
                         const containerRect = document.getElementById('main-container').getBoundingClientRect();
-                        const kpHeight = keypad.offsetHeight || 280; 
+                        const kpHeight = keypad.offsetHeight || 280;
                         keypad.style.position = 'absolute';
                         keypad.style.left = (wbRect.left - containerRect.left + wbRect.width / 2 - 150) + 'px';
                         keypad.style.top = (wbRect.bottom - containerRect.top - kpHeight - 20) + 'px';
@@ -815,16 +924,15 @@
                         keypad.style.bottom = '0';
                         keypad.style.top = 'auto';
                         keypad.style.transform = 'none';
-                        document.body.style.paddingBottom = '300px'; 
+                        document.body.style.paddingBottom = '300px';
                         setTimeout(() => { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
                     }
                 });
             }
-            
-            const header = keypad; 
+
             keypad.addEventListener('mousedown', (e) => {
                 if(e.target.classList.contains('key-btn')) return;
-                if(window.innerWidth < 1024) return; 
+                if(window.innerWidth < 1024) return;
                 let startX = e.clientX;
                 let startY = e.clientY;
                 function onDrag(e) {
@@ -881,7 +989,7 @@
                     if (tempCanvas.width > 0) {
                          wbCtx.save();
                          wbCtx.setTransform(1, 0, 0, 1, 0, 0);
-                         wbCtx.drawImage(tempCanvas, 0, 0); 
+                         wbCtx.drawImage(tempCanvas, 0, 0);
                          wbCtx.restore();
                     }
                     wbCtx.lineWidth = isErasing ? 20 : 2;
@@ -943,29 +1051,29 @@
                 wbCtx.restore();
                 wbCtx.beginPath();
             }
-            
-            function startDrawing(e) { 
+
+            function startDrawing(e) {
                 saveWhiteboardState();
-                isDrawing = true; 
-                
+                isDrawing = true;
+
                 wbCtx.lineWidth = isErasing ? 20 : 2;
                 wbCtx.lineCap = 'round';
                 wbCtx.lineJoin = 'round';
                 wbCtx.globalCompositeOperation = isErasing ? 'destination-out' : 'source-over';
-                
+
                 const rect = wbCanvas.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
                 wbCtx.beginPath();
                 wbCtx.moveTo(x, y);
-                draw(e); 
+                draw(e);
             }
-            
-            function stopDrawing() { 
-                isDrawing = false; 
-                wbCtx.beginPath(); 
+
+            function stopDrawing() {
+                isDrawing = false;
+                wbCtx.beginPath();
             }
-            
+
             function draw(e) {
                 if (!isDrawing) return;
                 const rect = wbCanvas.getBoundingClientRect();
@@ -976,14 +1084,14 @@
                 wbCtx.beginPath();
                 wbCtx.moveTo(x, y);
             }
-            
+
             function handleTouchStart(e) {
                 if (e.target === wbCanvas) e.preventDefault();
                 const touch = e.touches[0];
                 const mouseEvent = new MouseEvent("mousedown", { clientX: touch.clientX, clientY: touch.clientY });
                 wbCanvas.dispatchEvent(mouseEvent);
             }
-            
+
             function handleTouchMove(e) {
                 if (e.target === wbCanvas) e.preventDefault();
                 const touch = e.touches[0];
@@ -1033,9 +1141,9 @@
                 const pracActions = document.getElementById('practice-action-buttons');
                 const diffSection = document.getElementById('practice-difficulty');
                 const toolsSection = document.getElementById('practice-tools');
-                
+
                 actionBtns.classList.remove('hidden');
-                
+
                 if (isPracticeMode) {
                     calcBtn.classList.add('hidden');
                     navContainer.classList.remove('hidden');
@@ -1044,7 +1152,7 @@
                     diffSection.classList.remove('hidden');
                     toolsSection.classList.remove('hidden');
                     toolsSection.classList.add('flex');
-                    
+
                     if (problemHistory.length === 0 || historyIndex < 0) {
                         handleNewProblemClick();
                     } else {
@@ -1064,24 +1172,48 @@
                     inputs.forEach(input => input.readOnly = false);
                 }
             }
-            
+
             function populateEquationSelect() {
-                equationSelect.innerHTML = ''; 
+                equationSelect.innerHTML = '';
                 currentEquations.forEach((eq, index) => {
                     const option = document.createElement('option');
                     option.value = index;
+                    const unlocked = isEquationIndexUnlocked(index);
+                    let prefix = unlocked ? '' : '🔒 ';
                     let text = eq.name;
                     if (currentTier === 'higher' && eq.note) text += ` (HT Only)`;
-                    option.textContent = text + " (" + eq.formula + ")";
+                    option.textContent = `${prefix}${text} (${eq.formula})`;
+                    if (!unlocked) option.classList.add('text-gray-400');
                     if (currentTier === 'higher' && eq.note) option.classList.add('font-bold');
                     equationSelect.appendChild(option);
                 });
+
+                if (currentEquation) {
+                    const currentIdx = currentEquations.findIndex(eq => eq.name === currentEquation.name);
+                    if (currentIdx >= 0 && isEquationIndexUnlocked(currentIdx)) {
+                        equationSelect.value = String(currentIdx);
+                        lastValidSelectIndex = String(currentIdx);
+                        return;
+                    }
+                }
+                equationSelect.value = '0';
+                lastValidSelectIndex = '0';
             }
-            
+
             function onEquationChange() {
                 if (isRestoringHistory) return;
                 const selectedIndex = equationSelect.value;
-                currentEquation = currentEquations[selectedIndex];
+                const candidateEq = currentEquations[selectedIndex];
+                if (!candidateEq) return;
+
+                if (!isEquationIndexUnlocked(selectedIndex)) {
+                    equationSelect.value = lastValidSelectIndex;
+                    openUnlockModal(candidateEq.name);
+                    return;
+                }
+
+                lastValidSelectIndex = String(selectedIndex);
+                currentEquation = candidateEq;
                 populateCalculatorUI();
                 if (isPracticeMode) {
                     handleNewProblemClick();
@@ -1091,7 +1223,7 @@
             }
 
             function populateCalculatorUI() {
-                calculatorUI.innerHTML = ''; 
+                calculatorUI.innerHTML = '';
                 const variables = Object.keys(currentEquation.variables);
                 variables.forEach(key => {
                     const variable = currentEquation.variables[key];
@@ -1102,11 +1234,11 @@
                     label.className = 'w-2/5 sm:w-1/2 text-sm sm:text-base text-gray-700';
                     label.textContent = variable.label + ':';
                     const input = document.createElement('input');
-                    input.type = 'text'; 
+                    input.type = 'text';
                     input.id = `input-${key}`;
                     input.placeholder = '...';
                     input.className = 'flex-1 w-full px-3 py-1.5 text-sm sm:text-base border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
-                    input.setAttribute('autocomplete', 'off'); 
+                    input.setAttribute('autocomplete', 'off');
                     setupInput(input);
                     const unitLabel = document.createElement('span');
                     unitLabel.id = `unit-${key}`;
@@ -1132,7 +1264,7 @@
                     });
                 }
             }
-            
+
             function clearAllInputs() {
                 const inputs = Array.from(calculatorUI.querySelectorAll('input'));
                 inputs.forEach(input => {
@@ -1147,10 +1279,10 @@
                 });
                 setResult('', 'default');
             }
-            
+
             function setResult(message, type) {
                 resultDisplay.innerHTML = message;
-                resultDisplay.className = "mt-4 p-4 rounded-lg text-center font-medium text-lg min-h-[3rem]"; 
+                resultDisplay.className = "mt-4 p-4 rounded-lg text-center font-medium text-lg min-h-[3rem]";
                 if(type === 'success') resultDisplay.classList.add('text-green-700', 'bg-green-100');
                 else if(type === 'error') resultDisplay.classList.add('text-red-700', 'bg-red-100');
                 else if(type === 'model') resultDisplay.classList.add('text-gray-700', 'bg-gray-100', 'text-left');
@@ -1163,10 +1295,10 @@
                 let filledCount = 0;
                 for (const input of inputs) {
                     const key = input.id.replace('input-', '');
-                    const value = input.value.trim().replace(/,/g, ''); 
+                    const value = input.value.trim().replace(/,/g, '');
                     if (value === '') emptyVarKey = key;
                     else {
-                        const parsedValue = parseInput(value); 
+                        const parsedValue = parseInput(value);
                         if (isNaN(parsedValue)) { setResult(`Invalid input`, 'error'); return; }
                         values[key] = parsedValue;
                         filledCount++;
@@ -1180,35 +1312,34 @@
                     const result = solveFunction(...args);
                     if (isNaN(result) || !isFinite(result)) { setResult('Calculation error.', 'error'); return; }
                     const result3sf = parseFloat(result.toPrecision(3));
-                    document.getElementById(`input-${emptyVarKey}`).value = result3sf; 
-                    const resultString = formatExponentialString(result3sf); 
-                    
+                    document.getElementById(`input-${emptyVarKey}`).value = result3sf;
+                    const resultString = formatExponentialString(result3sf);
+
                     let unit = currentEquation.variables[emptyVarKey].unit;
                     let displayStr = unit === '£' ? `£${resultString}` : `${resultString} ${unit}`;
-                    
+
                     setResult(`Calculated ${currentEquation.variables[emptyVarKey].label} = <strong>${displayStr.trim()}</strong>`, 'success');
                 } catch (error) { setResult('Error.', 'error'); }
             }
-            
+
             // --- GENERATOR DATA CORE ---
             function buildProblemData() {
                 const doRearrange = document.getElementById('diff-rearrange').checked;
                 const doUnits = document.getElementById('diff-units').checked;
-                const doStandard = document.getElementById('diff-standard').checked;
                 const doContext = document.getElementById('diff-context').checked;
                 const doSigFigCheck = document.getElementById('diff-sigfigs').checked;
-                
+
                 let data = {
                     tier: currentTier,
                     equationIndex: equationSelect.value,
-                    inputs: {}, 
+                    inputs: {},
                     questionText: "",
                     worksheetText: "",
                     practiceProblem: null
                 };
 
                 const variables = Object.keys(currentEquation.variables);
-                let unknownVar = doRearrange ? variables[Math.floor(Math.random() * variables.length)] : variables[0]; 
+                let unknownVar = doRearrange ? variables[Math.floor(Math.random() * variables.length)] : variables[0];
                 if (!doRearrange) unknownVar = variables[0];
 
                 let knownVars = variables.filter(key => key !== unknownVar);
@@ -1233,7 +1364,7 @@
                         let contextVars = {};
                         knownVars.forEach((k, i) => {
                             fallbackText += `${currentEquation.variables[k].label} is {${k}}` + (i < knownVars.length - 1 ? " and " : ".");
-                            contextVars[k] = [1, 100]; 
+                            contextVars[k] = [1, 100];
                         });
                         contextTemplate = { text: fallbackText, vars: contextVars };
                     }
@@ -1246,9 +1377,9 @@
                     } else {
                          val = Math.random() * 99 + 1;
                     }
-                    
-                    if (k === 'angleA' || k === 'angleB' || k === 'angleC') val = Math.floor(Math.random() * 60) + 15; 
-                    if (k.includes('P_')) val = Math.random() * 0.9 + 0.05; 
+
+                    if (k === 'angleA' || k === 'angleB' || k === 'angleC') val = Math.floor(Math.random() * 60) + 15;
+                    if (k.includes('P_')) val = Math.random() * 0.9 + 0.05;
 
                     baseValues[k] = { value: parseFloat(val.toPrecision(3)), sigFigs: 3 };
                 });
@@ -1277,18 +1408,18 @@
                 knownVars.forEach(key => {
                     let finalVal = displayData[key].val;
                     let formattedString = formatExponentialString(finalVal);
-                    
+
                     let unit = displayData[key].conversion ? displayData[key].conversion.unit : currentEquation.variables[key].unit;
-                    
+
                     data.inputs[key] = { value: formattedString, readOnly: true, unit: unit };
 
-                    if (doContext && contextTemplate) { 
-                        data.inputs[key].value = ''; 
-                        data.inputs[key].placeholder = '...'; 
+                    if (doContext && contextTemplate) {
+                        data.inputs[key].value = '';
+                        data.inputs[key].placeholder = '...';
                     }
-                    
+
                     let displayStr = unit === '£' ? `£${formattedString}` : `${String(formattedString)} ${unit}`;
-                    
+
                     contextReplacements[key] = displayStr.trim();
                     worksheetFallbackText += `- ${currentEquation.variables[key].label} = ${displayStr.trim()}\n`;
                 });
@@ -1297,23 +1428,23 @@
                     let text = contextTemplate.text;
                     knownVars.forEach(k => { text = text.replace(`{${k}}`, contextReplacements[k]); });
                     text = text.replace(/\{(\w+)\}/g, "").replace(/\s+([.,?!])/g, '$1');
-                    
+
                     let targetLabel = currentEquation.variables[unknownVar].label.split('(')[0].trim().toLowerCase();
                     if (!text.toLowerCase().includes("calculate") && !text.toLowerCase().includes("find")) {
                         if (!text.trim().endsWith('.')) text += '.';
                         text += ` Calculate the ${targetLabel}.`;
                     }
-                    
+
                     data.questionText = text;
                     data.worksheetText = text;
                 } else {
                     data.questionText = "";
                     data.worksheetText = worksheetFallbackText;
                 }
-                
+
                 data.inputs[unknownVar] = { value: '', readOnly: false, placeholder: 'Your Answer', isAnswer: true, unit: currentEquation.variables[unknownVar].unit };
                 data.practiceProblem = { unknownVar, correctAnswer: result, minSigFigs: 3, doSigFigCheck, baseValues, conversionsUsed };
-                
+
                 return data;
             }
 
@@ -1326,10 +1457,11 @@
                     updateTierButtonsUI();
                     populateEquationSelect();
                 }
-                
+
                 if (String(equationSelect.value) !== String(data.equationIndex)) {
                     equationSelect.value = data.equationIndex;
                     currentEquation = currentEquations[data.equationIndex];
+                    lastValidSelectIndex = String(data.equationIndex);
                     populateCalculatorUI();
                 } else if (!calculatorUI.hasChildNodes()) {
                      populateCalculatorUI();
@@ -1403,7 +1535,7 @@
                 if (historyIndex < 0) return;
                 const currentData = problemHistory[historyIndex];
                 const textToCopy = currentData.worksheetText;
-                
+
                 const textArea = document.createElement("textarea");
                 textArea.value = textToCopy;
                 document.body.appendChild(textArea);
@@ -1429,38 +1561,38 @@
                 for (let i = 0; i < numQuestions; i++) {
                     let data = buildProblemData();
                     questions.push(data.worksheetText);
-                    
+
                     let ansVal = data.practiceProblem.correctAnswer;
                     let ansVar = data.practiceProblem.unknownVar;
                     let ansUnit = currentEquation.variables[ansVar].unit;
-                    
+
                     let displayedAns = parseFloat(ansVal.toPrecision(3));
                     let formattedAns = formatExponentialString(displayedAns);
                     let ansStr = ansUnit === '£' ? `£${formattedAns}` : `${formattedAns} ${ansUnit}`;
-                    
+
                     answers.push(`${getSymbol(ansVar)} = ${ansStr}`);
                 }
 
                 const sharedStyles = `
-                    font-family: 'Inter', Arial, sans-serif; 
+                    font-family: 'Inter', Arial, sans-serif;
                     color: #1f2937;
                     line-height: 1.6;
                     width: 100%;
                     box-sizing: border-box;
                 `;
-                
+
                 const questionStyles = `
-                    margin-bottom: 25px; 
-                    padding: 15px; 
-                    background: #f9fafb; 
-                    border: 1px solid #e5e7eb; 
+                    margin-bottom: 25px;
+                    padding: 15px;
+                    background: #f9fafb;
+                    border: 1px solid #e5e7eb;
                     border-radius: 5px;
                     page-break-inside: avoid;
                 `;
 
                 const answerStyles = `
-                    margin-bottom: 15px; 
-                    padding: 10px; 
+                    margin-bottom: 15px;
+                    padding: 10px;
                     border-bottom: 1px solid #f3f4f6;
                     page-break-inside: avoid;
                 `;
@@ -1491,7 +1623,7 @@
 
             window.downloadWorksheet = function(format, type) {
                 if (!currentWorksheetData) return;
-                
+
                 const htmlContent = type === 'questions' ? currentWorksheetData.questionsHtml : currentWorksheetData.answersHtml;
                 const filename = `${currentWorksheetData.name}_${type}`;
 
@@ -1499,7 +1631,7 @@
                     const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Maths Worksheet</title></head><body>";
                     const footer = "</body></html>";
                     const sourceHTML = header + htmlContent + footer;
-                    
+
                     const blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement('a');
@@ -1513,17 +1645,17 @@
                         margin:       10,
                         filename:     filename + '.pdf',
                         image:        { type: 'jpeg', quality: 0.98 },
-                        html2canvas:  { scale: 2, useCORS: true }, 
+                        html2canvas:  { scale: 2, useCORS: true },
                         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
                         pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
                     };
-                    
+
                     const printString = `
                         <div style="width: 100%; margin: 0; padding: 10px; background-color: #ffffff; box-sizing: border-box;">
                             ${htmlContent}
                         </div>
                     `;
-                    
+
                     html2pdf().set(opt).from(printString).save();
                 }
             };
@@ -1554,7 +1686,7 @@
 
             function handleModelSolutionClick() {
                 if (!practiceProblem.unknownVar) return;
-                
+
                 const { unknownVar, baseValues, conversionsUsed, correctAnswer, doSigFigCheck } = practiceProblem;
                 const formula = currentEquation.formula;
                 const rearranged = currentEquation.rearranged[unknownVar];
@@ -1591,11 +1723,11 @@
                 });
                 const uSym = getSymbol(unknownVar);
                 steps.push(`<strong class="text-base">Rearrange:</strong><br><span class="font-handwriting text-xl">${uSym} = ${solveStr}</span>`);
-                
+
                 let ans = parseFloat(correctAnswer.toPrecision(3));
                 let ansUnit = currentEquation.variables[unknownVar].unit;
                 let finalAnsStr = ansUnit === '£' ? `£${formatExponentialString(ans)}` : `${formatExponentialString(ans)} ${ansUnit}`;
-                
+
                 steps.push(`<strong class="text-base">Answer:</strong><br><span class="font-handwriting text-xl">${uSym} = ${finalAnsStr}${doSigFigCheck ? ' (to 3 s.f.)' : ''}</span>`);
                 setResult(steps.join('<br><br>'), 'model');
             }
