@@ -34,60 +34,6 @@
             touch-action: none;
         }
 
-        /* --- LOCK / UNLOCK PILL SWITCH --- */
-        .lock-switch-track {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            width: 72px;
-            height: 36px;
-            padding: 3px;
-            border-radius: 9999px;
-            border: 2px solid #ffffff;
-            background-color: #dc2626;
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.14);
-            transition: background-color 0.25s ease;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .lock-switch-track[aria-pressed="true"] {
-            background-color: #4ea800;
-        }
-        .lock-switch-icon {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 17px;
-            height: 17px;
-            color: #ffffff;
-            opacity: 0.96;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-        }
-        .lock-switch-icon.closed-icon {
-            right: 9px;
-        }
-        .lock-switch-icon.open-icon {
-            left: 9px;
-        }
-        .lock-switch-track[aria-pressed="false"] .open-icon,
-        .lock-switch-track[aria-pressed="true"] .closed-icon {
-            opacity: 0;
-        }
-        .lock-switch-thumb {
-            width: 26px;
-            height: 26px;
-            border-radius: 9999px;
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-            transform: translateX(0);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-            z-index: 2;
-        }
-        .lock-switch-track[aria-pressed="true"] .lock-switch-thumb {
-            transform: translateX(36px);
-        }
-
         /* --- LAYOUT SYSTEM --- */
         #main-container {
             width: 100%;
@@ -233,24 +179,37 @@
         <div id="calculator-card" class="app-card p-4 sm:p-6 z-10">
 
             <!-- Header -->
-            <div class="flex items-center justify-end mb-2">
-                <button
-                    id="btn-lock-toggle"
-                    type="button"
-                    class="lock-switch-track"
-                    aria-pressed="false"
-                    aria-label="Full version locked — tap to unlock"
-                    title="Full version locked — tap to unlock"
-                >
-                    <!-- Open Lock (shown on left when green / unlocked) -->
-                    <svg class="lock-switch-icon open-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M17 9h-7V6.5a2.5 2.5 0 0 1 4.86-.85.9.9 0 0 0 1.69-.58A4.3 4.3 0 0 0 8.2 6.5V9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-4 6.73V17a1 1 0 0 1-2 0v-1.27a1.5 1.5 0 1 1 2 0z"/>
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <button id="btn-open-progress" type="button" class="inline-flex items-center justify-center w-14 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 active:translate-y-[1px] active:shadow-inner border border-gray-300 shadow-sm transition-all duration-150 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 cursor-pointer" aria-label="View progress and estimated grade" title="View progress and estimated grade">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-7 text-gray-900" viewBox="0 0 120 100" fill="none">
+                        <!-- 6 Vertical Bars -->
+                        <rect x="10" y="72" width="10" height="22" fill="currentColor"/>
+                        <rect x="28" y="62" width="10" height="32" fill="currentColor"/>
+                        <rect x="46" y="50" width="10" height="44" fill="currentColor"/>
+                        <rect x="64" y="61" width="10" height="33" fill="currentColor"/>
+                        <rect x="82" y="42" width="10" height="52" fill="currentColor"/>
+                        <rect x="100" y="27" width="10" height="67" fill="currentColor"/>
+                        <!-- Trend Line -->
+                        <polyline points="15,61 51,38 69,44 105,12" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <!-- 4 Hollow Circle Nodes -->
+                        <circle cx="15" cy="61" r="6" fill="#f3f4f6" stroke="currentColor" stroke-width="4"/>
+                        <circle cx="51" cy="38" r="6" fill="#f3f4f6" stroke="currentColor" stroke-width="4"/>
+                        <circle cx="69" cy="44" r="6" fill="#f3f4f6" stroke="currentColor" stroke-width="4"/>
+                        <circle cx="105" cy="12" r="6" fill="#f3f4f6" stroke="currentColor" stroke-width="4"/>
                     </svg>
-                    <!-- Closed Lock (shown on right when red / locked) -->
-                    <svg class="lock-switch-icon closed-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M17 9h-1V6.5a4 4 0 0 0-8 0V9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2.5a2 2 0 0 1 4 0V9h-4V6.5zm3 9.23V17a1 1 0 0 1-2 0v-1.27a1.5 1.5 0 1 1 2 0z"/>
+                </button>
+
+                <button id="lock-version-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle locked or unlocked version" class="relative inline-flex items-center w-16 h-9 rounded-full p-[3px] border-2 border-white shadow-md transition-colors duration-200 bg-red-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shrink-0 overflow-hidden" title="Locked Version — click to unlock Full Version">
+                    <!-- White padlock icon on the RIGHT side (visible when locked) -->
+                    <svg id="icon-lock-closed-bg" xmlns="http://www.w3.org/2000/svg" class="absolute right-2 h-4 w-4 text-white transition-opacity duration-200 opacity-100 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7zm3 6a1.5 1.5 0 0 1 .75 2.8V18a.75.75 0 0 1-1.5 0v-2.2A1.5 1.5 0 0 1 12 13z"/>
                     </svg>
-                    <span class="lock-switch-thumb"></span>
+                    <!-- White open padlock icon on the LEFT side (visible when unlocked) -->
+                    <svg id="icon-lock-open-bg" xmlns="http://www.w3.org/2000/svg" class="absolute left-2 h-4 w-4 text-white transition-opacity duration-200 opacity-0 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a5 5 0 0 0-4.9 4.02.75.75 0 0 0 1.47.3A3.5 3.5 0 0 1 15.5 7v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 11a1.5 1.5 0 0 1 .75 2.8V18a.75.75 0 0 1-1.5 0v-2.2A1.5 1.5 0 0 1 12 13z"/>
+                    </svg>
+                    <!-- Solid white sliding thumb -->
+                    <span id="lock-switch-thumb" class="relative z-10 inline-block w-[26px] h-[26px] rounded-full bg-white shadow transform transition-transform duration-200 translate-x-0"></span>
                 </button>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold text-center text-gray-800">Equation Calculator for AQA GCSE Maths</h1>
@@ -359,6 +318,45 @@
             </div>
         </div>
 
+        <!-- PROGRESS & GRADE MODAL -->
+        <div id="progress-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="progress-modal-title">
+            <div class="bg-white rounded-xl shadow-xl p-5 max-w-md w-full max-h-[85vh] flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 id="progress-modal-title" class="text-lg font-bold text-gray-800">Progress &amp; Estimated Grade</h3>
+                    <button id="btn-close-progress" type="button" class="text-gray-400 hover:text-gray-600 p-1 rounded-md" aria-label="Close progress modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div class="text-xs font-medium text-blue-700">Estimated GCSE Grade</div>
+                        <div id="modal-grade-value" class="text-2xl font-bold text-blue-900 mt-0.5">0 / 9</div>
+                        <div id="modal-grade-subtext" class="text-[11px] text-blue-700 mt-0.5">Answer questions to build your estimate</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-3">
+                        <div class="text-xs font-medium text-gray-600">Weighted Accuracy</div>
+                        <div id="modal-weighted-pct" class="text-2xl font-bold text-gray-900 mt-0.5">0 %</div>
+                        <div id="modal-attempt-count" class="text-[11px] text-gray-600 mt-0.5">0 / 0 correct</div>
+                    </div>
+                </div>
+
+                <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Accuracy by Formula</div>
+                <div id="equation-breakdown-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+
+                <div class="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between">
+                    <button id="btn-reset-progress" type="button" class="text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-lg transition-colors">
+                        Reset Progress
+                    </button>
+                    <button id="btn-close-progress-footer" type="button" class="text-sm font-medium text-gray-600 hover:text-gray-800 px-3 py-1.5">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- UNLOCK MODAL -->
         <div id="unlock-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
             <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
@@ -445,6 +443,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const UNLOCK_STORAGE_KEY = 'aqagcsemths_pro_unlocked';
+            const PROGRESS_STORAGE_KEY = 'aqa_gcse_maths_progress_v1';
 
             // --- DATA ---
             const allEquations = [
@@ -452,10 +451,22 @@
                     name: "Area of a Trapezium",
                     formula: "A = 0.5 × (a + b) × h",
                     variables: {
-                        A: { label: "Area (A)", unit: "cm²", conversions: [{ name: "m²", unit: "m²", factor: 0.0001 }] },
-                        a: { label: "Parallel Side 1 (a)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] },
-                        b: { label: "Parallel Side 2 (b)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] },
-                        h: { label: "Perp. Height (h)", unit: "cm", conversions: [{ name: "m", unit: "m", factor: 100 }] }
+                        A: { label: "Area (A)", unit: "cm²", conversions: [
+                            { unit: "mm²", toAlt: 100, toBase: 0.01 },
+                            { unit: "m²", toAlt: 0.0001, toBase: 10000 }
+                        ]},
+                        a: { label: "Parallel Side 1 (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        b: { label: "Parallel Side 2 (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        h: { label: "Perp. Height (h)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: {
                         A: (a, b, h) => 0.5 * (a + b) * h,
@@ -473,9 +484,18 @@
                     name: "Volume of a Prism",
                     formula: "V = A × l",
                     variables: {
-                        V: { label: "Volume (V)", unit: "cm³" },
-                        A: { label: "Cross-Section Area (A)", unit: "cm²" },
-                        l: { label: "Length (l)", unit: "cm" }
+                        V: { label: "Volume (V)", unit: "cm³", conversions: [
+                            { unit: "mm³", toAlt: 1000, toBase: 0.001 },
+                            { unit: "m³", toAlt: 0.000001, toBase: 1000000 }
+                        ]},
+                        A: { label: "Cross-Section Area (A)", unit: "cm²", conversions: [
+                            { unit: "mm²", toAlt: 100, toBase: 0.01 },
+                            { unit: "m²", toAlt: 0.0001, toBase: 10000 }
+                        ]},
+                        l: { label: "Length (l)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: { V: (A, l) => A * l, A: (V, l) => V / l, l: (V, A) => V / A },
                     rearranged: { V: "V = A × l", A: "A = V / l", l: "l = V / A" },
@@ -487,8 +507,14 @@
                     name: "Circumference of a Circle",
                     formula: "C = 2 × π × r",
                     variables: {
-                        C: { label: "Circumference (C)", unit: "cm" },
-                        r: { label: "Radius (r)", unit: "cm" }
+                        C: { label: "Circumference (C)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        r: { label: "Radius (r)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: { C: (r) => 2 * Math.PI * r, r: (C) => C / (2 * Math.PI) },
                     rearranged: { C: "C = 2 × π × r", r: "r = C / (2 × π)" },
@@ -501,8 +527,14 @@
                     name: "Area of a Circle",
                     formula: "A = π × r²",
                     variables: {
-                        A: { label: "Area (A)", unit: "cm²" },
-                        r: { label: "Radius (r)", unit: "cm" }
+                        A: { label: "Area (A)", unit: "cm²", conversions: [
+                            { unit: "mm²", toAlt: 100, toBase: 0.01 },
+                            { unit: "m²", toAlt: 0.0001, toBase: 10000 }
+                        ]},
+                        r: { label: "Radius (r)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: { A: (r) => Math.PI * (r ** 2), r: (A) => Math.sqrt(A / Math.PI) },
                     rearranged: { A: "A = π × r²", r: "r = √(A / π)" },
@@ -515,9 +547,18 @@
                     name: "Pythagoras' Theorem",
                     formula: "a² + b² = c²",
                     variables: {
-                        c: { label: "Hypotenuse (c)", unit: "cm" },
-                        a: { label: "Shorter Side 1 (a)", unit: "cm" },
-                        b: { label: "Shorter Side 2 (b)", unit: "cm" }
+                        c: { label: "Hypotenuse (c)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        a: { label: "Shorter Side 1 (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        b: { label: "Shorter Side 2 (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: {
                         c: (a, b) => Math.sqrt((a ** 2) + (b ** 2)),
@@ -535,8 +576,14 @@
                     formula: "sin A = a / c",
                     variables: {
                         angleA: { label: "Angle (A)", unit: "°" },
-                        a: { label: "Opposite (a)", unit: "cm" },
-                        c: { label: "Hypotenuse (c)", unit: "cm" }
+                        a: { label: "Opposite (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        c: { label: "Hypotenuse (c)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: {
                         angleA: (a, c) => Math.asin(a / c) * (180 / Math.PI),
@@ -553,8 +600,14 @@
                     formula: "cos A = b / c",
                     variables: {
                         angleA: { label: "Angle (A)", unit: "°" },
-                        b: { label: "Adjacent (b)", unit: "cm" },
-                        c: { label: "Hypotenuse (c)", unit: "cm" }
+                        b: { label: "Adjacent (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        c: { label: "Hypotenuse (c)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: {
                         angleA: (b, c) => Math.acos(b / c) * (180 / Math.PI),
@@ -571,8 +624,14 @@
                     formula: "tan A = a / b",
                     variables: {
                         angleA: { label: "Angle (A)", unit: "°" },
-                        a: { label: "Opposite (a)", unit: "cm" },
-                        b: { label: "Adjacent (b)", unit: "cm" }
+                        a: { label: "Opposite (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        b: { label: "Adjacent (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]}
                     },
                     solve: {
                         angleA: (a, b) => Math.atan(a / b) * (180 / Math.PI),
@@ -588,10 +647,16 @@
                     name: "Compound Interest",
                     formula: "Total = P(1 + r/100)ⁿ",
                     variables: {
-                        Total: { label: "Total Accrued", unit: "£" },
-                        P: { label: "Principal (P)", unit: "£" },
+                        Total: { label: "Total Accrued", unit: "£", conversions: [
+                            { unit: "p", toAlt: 100, toBase: 0.01 }
+                        ]},
+                        P: { label: "Principal (P)", unit: "£", conversions: [
+                            { unit: "p", toAlt: 100, toBase: 0.01 }
+                        ]},
                         r: { label: "Interest Rate (r)", unit: "%" },
-                        n: { label: "Time Periods (n)", unit: "years" }
+                        n: { label: "Time Periods (n)", unit: "years", conversions: [
+                            { unit: "months", toAlt: 12, toBase: 1 / 12 }
+                        ]}
                     },
                     solve: {
                         Total: (P, r, n) => P * Math.pow(1 + (r / 100), n),
@@ -629,9 +694,15 @@
                     formula: "a / sin(A) = b / sin(B)",
                     note: "HT Only",
                     variables: {
-                        a: { label: "Side (a)", unit: "cm" },
+                        a: { label: "Side (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
                         angleA: { label: "Angle (A)", unit: "°" },
-                        b: { label: "Side (b)", unit: "cm" },
+                        b: { label: "Side (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
                         angleB: { label: "Angle (B)", unit: "°" }
                     },
                     solve: {
@@ -655,9 +726,18 @@
                     formula: "a² = b² + c² - 2bc cos(A)",
                     note: "HT Only",
                     variables: {
-                        a: { label: "Side (a)", unit: "cm" },
-                        b: { label: "Side (b)", unit: "cm" },
-                        c: { label: "Side (c)", unit: "cm" },
+                        a: { label: "Side (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        b: { label: "Side (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        c: { label: "Side (c)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
                         angleA: { label: "Angle (A)", unit: "°" }
                     },
                     solve: {
@@ -681,9 +761,18 @@
                     formula: "Area = 0.5 × a × b × sin(C)",
                     note: "HT Only",
                     variables: {
-                        Area: { label: "Area", unit: "cm²" },
-                        a: { label: "Side (a)", unit: "cm" },
-                        b: { label: "Side (b)", unit: "cm" },
+                        Area: { label: "Area", unit: "cm²", conversions: [
+                            { unit: "mm²", toAlt: 100, toBase: 0.01 },
+                            { unit: "m²", toAlt: 0.0001, toBase: 10000 }
+                        ]},
+                        a: { label: "Side (a)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
+                        b: { label: "Side (b)", unit: "cm", conversions: [
+                            { unit: "mm", toAlt: 10, toBase: 0.1 },
+                            { unit: "m", toAlt: 0.01, toBase: 100 }
+                        ]},
                         angleC: { label: "Included Angle (C)", unit: "°" }
                     },
                     solve: {
@@ -726,13 +815,13 @@
             };
 
             // --- STATE ---
-            let isProUnlocked = loadUnlockState();
+            let isProUnlocked = false;
             let currentTier = 'higher';
             let currentEquations = tierData[currentTier];
             let currentEquation;
             let lastValidSelectIndex = '0';
             let isPracticeMode = false;
-            let practiceProblem = { unknownVar: null, baseValues: {}, conversionsUsed: {}, minSigFigs: 3, correctAnswer: null, doSigFigCheck: false, steps: null };
+            let practiceProblem = { unknownVar: null, baseValues: {}, conversionsUsed: {}, minSigFigs: 3, correctAnswer: null, doSigFigCheck: false, difficultyWeight: 1.0, recorded: false };
             let isDrawing = false;
             let activeInput = null;
             let problemHistory = [];
@@ -748,12 +837,183 @@
             const equationSelect = document.getElementById('equation-select');
             const resultDisplay = document.getElementById('result-display');
             const keypad = document.getElementById('custom-keypad');
-            const btnLockToggle = document.getElementById('btn-lock-toggle');
+            const lockSwitch = document.getElementById('lock-version-toggle');
+            const lockSwitchThumb = document.getElementById('lock-switch-thumb');
+            const iconLockClosedBg = document.getElementById('icon-lock-closed-bg');
+            const iconLockOpenBg = document.getElementById('icon-lock-open-bg');
             const unlockModal = document.getElementById('unlock-modal');
             const unlockStatusMsg = document.getElementById('unlock-status-msg');
+            const progressModal = document.getElementById('progress-modal');
 
             const wbCanvas = document.getElementById('wb-canvas');
             let wbCtx = wbCanvas.getContext('2d');
+
+            const CLOSED_LOCK_SVG = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+            const OPEN_LOCK_SVG = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.5-2.2"></path>';
+
+            // --- PROGRESS & GRADE TRACKING ---
+            function getSelectedDifficultyWeight() {
+                let weight = 1.0;
+                if (document.getElementById('diff-rearrange')?.checked) weight += 0.25;
+                if (document.getElementById('diff-units')?.checked) weight += 0.25;
+                if (document.getElementById('diff-standard')?.checked) weight += 0.20;
+                if (document.getElementById('diff-sigfigs')?.checked) weight += 0.15;
+                if (document.getElementById('diff-multistep')?.checked) weight += 0.30;
+                if (document.getElementById('diff-context')?.checked) weight += 0.25;
+                return parseFloat(weight.toFixed(2));
+            }
+
+            function loadProgress() {
+                try {
+                    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (err) {
+                    return {};
+                }
+            }
+
+            function saveProgress(data) {
+                try {
+                    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(data));
+                } catch (err) {
+                    console.warn('Unable to persist progress:', err);
+                }
+            }
+
+            function recordEquationAttempt(equationName, isCorrect, weight) {
+                const progress = loadProgress();
+                if (!progress[equationName]) {
+                    progress[equationName] = {
+                        attempts: 0,
+                        correct: 0,
+                        weightedScore: 0,
+                        weightedMax: 0,
+                        difficultySum: 0
+                    };
+                }
+                const entry = progress[equationName];
+                entry.attempts += 1;
+                entry.difficultySum = (entry.difficultySum || 0) + weight;
+                if (isCorrect) {
+                    entry.correct += 1;
+                    entry.weightedScore += weight;
+                }
+                entry.weightedMax += weight;
+                saveProgress(progress);
+                renderProgressSummary();
+            }
+
+            // Maximum possible difficulty weight when all 6 skills are checked:
+            // 1.0 + 0.25 (rearrange) + 0.25 (units) + 0.20 (standard) + 0.15 (sigfigs) + 0.30 (multistep) + 0.25 (context) = 2.40
+            const MAX_DIFFICULTY_WEIGHT = 2.40;
+
+            function computeGradeEstimate(progress) {
+                let totalAttempts = 0;
+                let totalCorrect = 0;
+                let weightedScore = 0;
+                let weightedMax = 0;
+                let difficultySum = 0;
+
+                for (const key of Object.keys(progress)) {
+                    const item = progress[key];
+                    totalAttempts += item.attempts || 0;
+                    totalCorrect += item.correct || 0;
+                    weightedScore += item.weightedScore || 0;
+                    weightedMax += item.weightedMax || 0;
+                    difficultySum += item.difficultySum ?? ((item.attempts || 0) * 1.0);
+                }
+
+                if (totalAttempts === 0 || weightedMax === 0) {
+                    return {
+                        gradeExact: 0,
+                        gradeDisplay: '—',
+                        weightedPct: 0,
+                        totalAttempts: 0,
+                        totalCorrect: 0
+                    };
+                }
+
+                const ratio = weightedScore / weightedMax;
+                const avgDifficulty = difficultySum / totalAttempts;
+                const difficultyFactor = Math.min(1, avgDifficulty / MAX_DIFFICULTY_WEIGHT);
+                const rawGrade = 9 * ratio * difficultyFactor;
+                const clampedGrade = Math.max(0, Math.min(9, rawGrade));
+
+                return {
+                    gradeExact: clampedGrade,
+                    gradeDisplay: clampedGrade.toFixed(1),
+                    weightedPct: Math.round(ratio * 100),
+                    totalAttempts,
+                    totalCorrect
+                };
+            }
+
+            function renderProgressSummary() {
+                const progress = loadProgress();
+                const summary = computeGradeEstimate(progress);
+
+                const topBadge = document.getElementById('top-grade-badge');
+                const modalGradeValue = document.getElementById('modal-grade-value');
+                const modalGradeSubtext = document.getElementById('modal-grade-subtext');
+                const modalWeightedPct = document.getElementById('modal-weighted-pct');
+                const modalAttemptCount = document.getElementById('modal-attempt-count');
+                const listEl = document.getElementById('equation-breakdown-list');
+
+                if (topBadge) {
+                    topBadge.textContent = summary.totalAttempts > 0
+                        ? `Grade ${summary.gradeDisplay}`
+                        : 'Grade —';
+                }
+
+                if (modalGradeValue) {
+                    modalGradeValue.textContent = summary.totalAttempts > 0
+                        ? `${summary.gradeDisplay} / 9`
+                        : '0 / 9';
+                }
+
+                if (modalGradeSubtext) {
+                    modalGradeSubtext.textContent = summary.totalAttempts === 0
+                        ? 'Answer questions to build your estimate'
+                        : `Nearest whole grade: ${Math.round(summary.gradeExact)} (across ${summary.totalAttempts} ${summary.totalAttempts === 1 ? 'question' : 'questions'})`;
+                }
+
+                if (modalWeightedPct) {
+                    modalWeightedPct.textContent = `${summary.weightedPct} %`;
+                }
+
+                if (modalAttemptCount) {
+                    modalAttemptCount.textContent = `${summary.totalCorrect} / ${summary.totalAttempts} correct`;
+                }
+
+                if (listEl) {
+                    listEl.innerHTML = allEquations.map((eq, index) => {
+                        const item = progress[eq.name] || { attempts: 0, correct: 0 };
+                        const unlocked = isEquationIndexUnlocked(index);
+                        const pctText = item.attempts > 0
+                            ? `${Math.round((item.correct / item.attempts) * 100)} %`
+                            : '—';
+                        const countText = item.attempts > 0
+                            ? `${item.correct} / ${item.attempts} correct`
+                            : (unlocked ? 'No attempts yet' : 'Locked');
+
+                        const pctColor = item.attempts === 0
+                            ? 'text-gray-400'
+                            : (item.correct / item.attempts >= 0.7 ? 'text-emerald-700' : (item.correct / item.attempts >= 0.4 ? 'text-amber-700' : 'text-red-700'));
+
+                        return `
+                            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-200 ${unlocked ? 'bg-white' : 'bg-gray-50'}">
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-medium ${unlocked ? 'text-gray-800' : 'text-gray-400'} truncate">
+                                        ${unlocked ? '' : '🔒 '}${eq.name}
+                                    </div>
+                                    <div class="text-[11px] text-gray-500">${countText}</div>
+                                </div>
+                                <div class="text-sm font-semibold whitespace-nowrap ${pctColor}">${pctText}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
 
             // --- UNLOCK STATE HELPERS ---
             function loadUnlockState() {
@@ -771,23 +1031,38 @@
                 } catch (err) {
                     console.warn('Unable to persist unlock state:', err);
                 }
-                updateLockSwitchUI();
+                updateAccessBadge();
+                renderProgressSummary();
             }
 
             function isEquationIndexUnlocked(index) {
                 return isProUnlocked || Number(index) < FREE_EQUATION_COUNT;
             }
 
-            function updateLockSwitchUI() {
-                if (!btnLockToggle) return;
+            function updateAccessBadge() {
+                if (!lockSwitch || !lockSwitchThumb || !iconLockClosedBg || !iconLockOpenBg) return;
                 if (isProUnlocked) {
-                    btnLockToggle.setAttribute('aria-pressed', 'true');
-                    btnLockToggle.setAttribute('aria-label', 'Full version unlocked — tap to manage');
-                    btnLockToggle.setAttribute('title', 'Full version unlocked — tap to manage');
+                    lockSwitch.setAttribute('aria-checked', 'true');
+                    lockSwitch.classList.remove('bg-red-600');
+                    lockSwitch.classList.add('bg-emerald-600');
+                    lockSwitch.title = 'Full Version Unlocked — click to lock';
+                    lockSwitchThumb.classList.remove('translate-x-0');
+                    lockSwitchThumb.classList.add('translate-x-[28px]');
+                    iconLockClosedBg.classList.remove('opacity-100');
+                    iconLockClosedBg.classList.add('opacity-0');
+                    iconLockOpenBg.classList.remove('opacity-0');
+                    iconLockOpenBg.classList.add('opacity-100');
                 } else {
-                    btnLockToggle.setAttribute('aria-pressed', 'false');
-                    btnLockToggle.setAttribute('aria-label', 'Full version locked — tap to unlock');
-                    btnLockToggle.setAttribute('title', 'Full version locked — tap to unlock');
+                    lockSwitch.setAttribute('aria-checked', 'false');
+                    lockSwitch.classList.remove('bg-emerald-600');
+                    lockSwitch.classList.add('bg-red-600');
+                    lockSwitch.title = 'Locked Version — click to unlock Full Version';
+                    lockSwitchThumb.classList.remove('translate-x-[28px]');
+                    lockSwitchThumb.classList.add('translate-x-0');
+                    iconLockOpenBg.classList.remove('opacity-100');
+                    iconLockOpenBg.classList.add('opacity-0');
+                    iconLockClosedBg.classList.remove('opacity-0');
+                    iconLockClosedBg.classList.add('opacity-100');
                 }
             }
 
@@ -799,9 +1074,6 @@
                 if (lockedEqName) {
                     titleEl.textContent = `Unlock "${lockedEqName}"`;
                     descEl.textContent = `${lockedEqName} is part of the full version. This locked version includes the first ${FREE_EQUATION_COUNT} formulas.`;
-                } else if (isProUnlocked) {
-                    titleEl.textContent = 'Full Version Unlocked';
-                    descEl.textContent = 'All GCSE Maths formulas, practice modes, and worksheets are unlocked.';
                 } else {
                     titleEl.textContent = 'Unlock Full Version';
                     descEl.textContent = `This locked version includes the first ${FREE_EQUATION_COUNT} formulas. Unlock the full version for all Foundation and Higher tier formulas, practice generators, and worksheets.`;
@@ -817,6 +1089,16 @@
             const superscriptMap = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '⁺' };
             const superscriptReverseMap = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
             function toSuperscript(str) { return String(str).split('').map(char => superscriptMap[char] || char).join(''); }
+
+            function formatStandardForm(numOrStr) {
+                const num = Number(numOrStr);
+                if (!isFinite(num) || num === 0) return formatExponentialString(numOrStr);
+                const expStr = num.toExponential(2);
+                const [coeff, expPart] = expStr.split('e');
+                const expNum = parseInt(expPart, 10);
+                const cleanCoeff = Number(coeff).toString();
+                return `${cleanCoeff} × 10${toSuperscript(expNum)}`;
+            }
 
             function formatExponentialString(strOrNum) {
                 const str = String(strOrNum);
@@ -854,12 +1136,29 @@
 
             // --- INITIALIZATION ---
             function init() {
-                updateLockSwitchUI();
+                updateAccessBadge();
                 populateEquationSelect();
                 onEquationChange();
                 updateUIForMode();
+                renderProgressSummary();
 
-                btnLockToggle.addEventListener('click', () => openUnlockModal());
+                document.getElementById('btn-open-progress').addEventListener('click', () => {
+                    renderProgressSummary();
+                    progressModal.classList.remove('hidden');
+                });
+                document.getElementById('btn-close-progress').addEventListener('click', () => progressModal.classList.add('hidden'));
+                document.getElementById('btn-close-progress-footer').addEventListener('click', () => progressModal.classList.add('hidden'));
+                progressModal.addEventListener('click', (e) => {
+                    if (e.target === progressModal) progressModal.classList.add('hidden');
+                });
+                document.getElementById('btn-reset-progress').addEventListener('click', () => {
+                    localStorage.removeItem(PROGRESS_STORAGE_KEY);
+                    renderProgressSummary();
+                });
+
+                lockSwitch.addEventListener('click', () => {
+                    openUnlockModal();
+                });
                 document.getElementById('btn-close-unlock').addEventListener('click', closeUnlockModal);
                 document.getElementById('btn-unlock-purchase').addEventListener('click', () => {
                     saveUnlockState(true);
@@ -1401,8 +1700,10 @@
             function buildProblemData() {
                 const doRearrange = document.getElementById('diff-rearrange').checked;
                 const doUnits = document.getElementById('diff-units').checked;
+                const doStandard = document.getElementById('diff-standard').checked;
                 const doContext = document.getElementById('diff-context').checked;
                 const doSigFigCheck = document.getElementById('diff-sigfigs').checked;
+                const difficultyWeight = getSelectedDifficultyWeight();
 
                 let data = {
                     tier: currentTier,
@@ -1450,11 +1751,19 @@
                     if (contextTemplate && contextTemplate.vars[k]) {
                         val = Math.random() * (contextTemplate.vars[k][1] - contextTemplate.vars[k][0]) + contextTemplate.vars[k][0];
                     } else {
-                         val = Math.random() * 99 + 1;
+                        val = Math.random() * 99 + 1;
                     }
 
                     if (k === 'angleA' || k === 'angleB' || k === 'angleC') val = Math.floor(Math.random() * 60) + 15;
                     if (k.includes('P_')) val = Math.random() * 0.9 + 0.05;
+
+                    if (doStandard && !k.includes('P_') && k !== 'angleA' && k !== 'angleB' && k !== 'angleC') {
+                        const expChoice = Math.random() < 0.65
+                            ? Math.floor(Math.random() * 3) + 2   // 10² to 10⁴
+                            : -(Math.floor(Math.random() * 2) + 1); // 10⁻¹ to 10⁻²
+                        const mantissa = parseFloat((Math.random() * 8.9 + 1).toFixed(1));
+                        val = mantissa * Math.pow(10, expChoice);
+                    }
 
                     baseValues[k] = { value: parseFloat(val.toPrecision(3)), sigFigs: 3 };
                 });
@@ -1469,22 +1778,44 @@
                 knownVars.forEach(key => {
                     let val = baseValues[key].value;
                     let conversion = null;
-                    if (doUnits && currentEquation.variables[key].conversions && Math.random() < 0.5) {
-                        conversion = currentEquation.variables[key].conversions[Math.floor(Math.random() * currentEquation.variables[key].conversions.length)];
-                        val = val * conversion.factor;
-                        val = parseFloat(val.toPrecision(3));
-                        conversionsUsed[key] = { ...conversion, baseValueData: baseValues[key], displayValue: val };
+                    const varDef = currentEquation.variables[key];
+
+                    if (doUnits && Array.isArray(varDef.conversions) && varDef.conversions.length > 0 && Math.random() < 0.75) {
+                        const chosenConv = varDef.conversions[Math.floor(Math.random() * varDef.conversions.length)];
+                        const altVal = parseFloat((val * chosenConv.toAlt).toPrecision(3));
+                        const exactBaseFromAlt = altVal * chosenConv.toBase;
+                        baseValues[key] = { value: exactBaseFromAlt, sigFigs: 3 };
+                        val = altVal;
+                        conversion = chosenConv;
                     }
+
                     displayData[key] = { val, conversion };
                 });
+
+                // Recompute result using any unit-converted base values so answer matches given values
+                const updatedArgs = Object.keys(currentEquation.variables).filter(k => k !== unknownVar).map(k => baseValues[k].value);
+                const updatedResult = solveFn(...updatedArgs);
 
                 let worksheetFallbackText = `Calculate ${currentEquation.variables[unknownVar].label}\nGiven:\n`;
 
                 knownVars.forEach(key => {
                     let finalVal = displayData[key].val;
-                    let formattedString = formatExponentialString(finalVal);
+                    let formattedString = doStandard
+                        ? formatStandardForm(finalVal)
+                        : formatExponentialString(finalVal);
 
                     let unit = displayData[key].conversion ? displayData[key].conversion.unit : currentEquation.variables[key].unit;
+
+                    if (displayData[key].conversion) {
+                        conversionsUsed[key] = {
+                            unit: displayData[key].conversion.unit,
+                            toBase: displayData[key].conversion.toBase,
+                            displayVal: finalVal,
+                            formattedDisplayVal: formattedString,
+                            baseVal: baseValues[key].value,
+                            formattedBaseVal: doStandard ? formatStandardForm(baseValues[key].value) : formatExponentialString(parseFloat(baseValues[key].value.toPrecision(3)))
+                        };
+                    }
 
                     data.inputs[key] = { value: formattedString, readOnly: true, unit: unit };
 
@@ -1518,7 +1849,7 @@
                 }
 
                 data.inputs[unknownVar] = { value: '', readOnly: false, placeholder: 'Your Answer', isAnswer: true, unit: currentEquation.variables[unknownVar].unit };
-                data.practiceProblem = { unknownVar, correctAnswer: result, minSigFigs: 3, doSigFigCheck, baseValues, conversionsUsed };
+                data.practiceProblem = { unknownVar, correctAnswer: updatedResult, minSigFigs: 3, doSigFigCheck, baseValues, conversionsUsed, difficultyWeight, recorded: false };
 
                 return data;
             }
@@ -1757,6 +2088,12 @@
                  }
                  uInput.classList.remove('bg-blue-50', 'border-blue-300');
                  uInput.classList.add(isCorrect ? 'border-green-500' : 'border-red-500');
+
+                 if (!practiceProblem.recorded && currentEquation) {
+                     practiceProblem.recorded = true;
+                     const weight = practiceProblem.difficultyWeight || getSelectedDifficultyWeight();
+                     recordEquationAttempt(currentEquation.name, isCorrect, weight);
+                 }
             }
 
             function handleModelSolutionClick() {
@@ -1772,9 +2109,7 @@
                     for (const k in conversionsUsed) {
                         const c = conversionsUsed[k];
                         const label = currentEquation.variables[k].label.split('(')[0].trim();
-                        let disp = formatExponentialString((c.baseValueData.value * c.factor).toPrecision(3));
-                        let base = formatExponentialString(c.baseValueData.value.toPrecision(3));
-                        cSteps.push(`<span class="font-handwriting text-lg">${label}: ${disp} ${c.unit} &rarr; ${base} ${currentEquation.variables[k].unit}</span>`);
+                        cSteps.push(`<span class="font-handwriting text-lg">${label}: ${c.formattedDisplayVal} ${c.unit} &rarr; ${c.formattedBaseVal} ${currentEquation.variables[k].unit}</span>`);
                     }
                     steps.push(cSteps.join('<br>'));
                 }
